@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --minify",
+    "build": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --minify && node ./scripts/prepare-public.mjs",
     "dev": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --watch"
   },
   "devDependencies": {
