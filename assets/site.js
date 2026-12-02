@@ -63,23 +63,21 @@ if (typeof photoDialog?.showModal === 'function') {
   }
 
   for (const gallery of document.querySelectorAll('[data-gallery]')) {
-    gallery.classList.add('gallery-enhanced');
-    const link = gallery.querySelector('[data-open-gallery]');
-    link.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      photos = [
-        { src: link.href, alt: link.querySelector('img').alt },
-        ...Array.from(gallery.querySelectorAll('[data-photo]'), (photo) => ({
-          src: photo.href,
-          alt: photo.dataset.photo,
-        })),
-      ];
-      trigger = link;
-      title.textContent = gallery.querySelector('h3').textContent;
-      showPhoto(0);
-      photoDialog.showModal();
-    });
+    const links = Array.from(gallery.querySelectorAll('[data-photo]'));
+    const galleryPhotos = links.map((link) => ({ src: link.href, alt: link.querySelector('img').alt }));
+
+    for (const [index, link] of links.entries()) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photos = galleryPhotos;
+        trigger = link;
+        title.textContent = gallery.dataset.gallery;
+        showPhoto(index);
+        photoDialog.showModal();
+      });
+    }
   }
 
   previous.addEventListener('click', () => showPhoto(current - 1));
@@ -118,10 +116,23 @@ if (quoteForm) {
     ['insurance', 'Enquire About Temporary Housing'],
   ]);
   const purpose = purposes.get(query.get('purpose'));
+  const properties = new Map([
+    ['two-bedroom-flat', 'Two-bedroom flat'],
+    ['three-bedroom-apartment', 'Three-bedroom apartment'],
+    ['three-bedroom-house', 'Three-bedroom house'],
+    ['four-bedroom-house', 'Four-bedroom house'],
+  ]);
+  const property = properties.get(query.get('property'));
   const preferredLocation = query.get('location');
 
   if (purpose) document.querySelector('#quote-title').textContent = purpose;
-  if (Array.from(locationField.options).some((option) => option.value === preferredLocation)) {
+  if (property) {
+    const propertyNote = document.querySelector('#quote-property');
+    propertyNote.textContent = property;
+    propertyNote.hidden = false;
+    locationField.disabled = true;
+    locationField.closest('.form-field').hidden = true;
+  } else if (Array.from(locationField.options).some((option) => option.value === preferredLocation)) {
     locationField.value = preferredLocation;
   }
 
@@ -159,7 +170,7 @@ if (quoteForm) {
       ...(purpose ? [`Enquiry: ${purpose}`] : []),
       '',
       `Company or contact name: ${details.get('contact-name').trim()}`,
-      `Preferred location: ${locationField.selectedOptions[0].text}`,
+      property ? `Property: ${property}` : `Preferred location: ${locationField.selectedOptions[0].text}`,
       `Number of guests: ${details.get('guests')}`,
       `Check-in: ${displayDate.format(checkIn.valueAsNumber)}`,
       `Check-out: ${displayDate.format(checkOut.valueAsNumber)}`,
@@ -176,4 +187,62 @@ if (quoteForm) {
 
   document.querySelector('#quote-fallback').hidden = true;
   quoteForm.hidden = false;
+}
+
+const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (allowMotion && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll([
+    '.card-section-heading', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
+    '.property-card', '.gallery-card', '.benefit-item', '.guest-grid > li', '.about-hero-layout',
+    '.about-story > div:first-child', '.about-panel', '.enquiry-inner > *', '.quote-panel',
+    '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
+  ].join(','));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+  for (const target of revealTargets) {
+    // Siblings arrive one after another, so a row of cards reads left to right.
+    const position = Array.from(target.parentElement.children).indexOf(target);
+    target.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 90}ms`);
+    target.classList.add('reveal');
+    revealObserver.observe(target);
+  }
+
+  const figures = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      figures.unobserve(entry.target);
+      const figure = entry.target;
+      const total = Number(figure.textContent);
+      const started = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - started) / 1200, 1);
+        figure.textContent = Math.round(total * (1 - (1 - progress) ** 3));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+
+  for (const figure of document.querySelectorAll('.portfolio-stats dt')) {
+    if (/^\d+$/.test(figure.textContent.trim())) figures.observe(figure);
+  }
+}
+
+if (allowMotion && coverRooms) {
+  const coverImage = document.querySelector('#cover-image');
+  coverRooms.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-room-photo]')) return;
+    coverImage.animate(
+      [{ opacity: 0.25, scale: 1.05 }, { opacity: 1, scale: 1 }],
+      { duration: 700, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+    );
+  });
 }
