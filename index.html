@@ -20,241 +20,341 @@
       </div>
     </div>
     <div class="header-bar">
-    <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="Buffalo Stays home">
-        <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
-        <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html" aria-current="page">Home</a>
-        <a class="nav-link" href="about.html">About Us</a>
-        <a class="nav-link" href="properties.html">Our Properties</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </nav>
-      <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
-      <details class="mobile-menu">
-        <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
-        <nav aria-label="Main navigation">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="properties.html">Our Properties</a>
-          <a href="contact.html">Contact</a>
-          <a class="button button-light" href="contact.html#quote">Enquire now</a>
+      <div class="shell header-inner">
+        <a class="brand" href="index.html" aria-label="Buffalo Stays home">
+          <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
+          <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <div class="nav-track">
+            <a class="nav-link" href="index.html" aria-current="page">Home</a>
+            <a class="nav-link" href="about.html">About Us</a>
+            <div class="nav-group">
+              <a class="nav-link" href="properties.html">Our Properties</a>
+              <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-properties" aria-label="Show properties"></button>
+              <div class="nav-panel" id="nav-properties">
+                <div class="nav-panel-inner">
+                  <ul class="nav-homes">
+                    <li><a class="nav-home" href="stays/two-bedroom-flat.html"><img src="assets/images/nav-two-bedroom-flat.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Two-bedroom flat</strong><small>Flat · 2 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-apartment.html"><img src="assets/images/nav-three-bedroom-apartment.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom apartment</strong><small>Apartment · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-house.html"><img src="assets/images/nav-three-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom house</strong><small>House · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/four-bedroom-house.html"><img src="assets/images/nav-four-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Four-bedroom house</strong><small>House · 4 bedrooms</small></a></li>
+                  </ul>
+                  <p class="nav-panel-foot"><span>Furnished houses and apartments in West London, Hampshire and Surrey.</span><a href="properties.html">View all properties <i class="arrow" aria-hidden="true"></i></a></p>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="contact.html">Contact</a>
+          </div>
         </nav>
-      </details>
-    </div>
+        <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
+        <details class="mobile-menu">
+          <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
+          <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="properties.html">Our Properties</a>
+            <ul class="mobile-homes">
+              <li><a href="stays/two-bedroom-flat.html">Two-bedroom flat</a></li>
+              <li><a href="stays/three-bedroom-apartment.html">Three-bedroom apartment</a></li>
+              <li><a href="stays/three-bedroom-house.html">Three-bedroom house</a></li>
+              <li><a href="stays/four-bedroom-house.html">Four-bedroom house</a></li>
+            </ul>
+            <a href="contact.html">Contact</a>
+            <a class="button button-light" href="contact.html#quote">Enquire now</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="home-cover" aria-labelledby="home-title">
-      <img class="cover-image" id="cover-image" src="assets/images/house-living.webp"
-           srcset="assets/images/house-living-800.webp 800w, assets/images/house-living.webp 1600w"
-           sizes="100vw" width="1600" height="1176"
-           alt="Living room with exposed beams and doors opening onto a garden" fetchpriority="high">
+      <div class="cover-slides" id="cover-slides">
+        <img class="cover-image is-active" src="assets/images/house-living.webp"
+             srcset="assets/images/house-living-800.webp 800w, assets/images/house-living.webp 1600w"
+             sizes="100vw" width="1600" height="1176"
+             alt="Living room with exposed beams and doors opening onto a garden" fetchpriority="high">
+        <img class="cover-image" src="assets/images/house-kitchen-thumb.webp" data-src="assets/images/house-kitchen.webp"
+             width="1280" height="946" alt="White kitchen with a large cooker and a tiled floor" aria-hidden="true" decoding="async">
+        <img class="cover-image" src="assets/images/house-bedroom-thumb.webp" data-src="assets/images/house-bedroom.webp"
+             width="1280" height="922" alt="Double bedroom with wooden flooring and white blinds" aria-hidden="true" decoding="async">
+      </div>
       <div class="shell cover-stage">
         <div class="cover-copy">
           <p class="kicker">Serviced houses &amp; apartments</p>
-          <h1 id="home-title" class="cover-title">Your home <span>away from home.</span></h1>
+          <h1 id="home-title" class="cover-title"><span class="line"><span>Your home</span></span> <span class="line"><span>away from home.</span></span></h1>
           <p class="cover-subtitle">Stay comfortable. Work better. Feel at home.</p>
-          <div class="cover-actions flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div class="cover-actions">
             <a class="button button-light" href="#our-properties">Explore our properties</a>
           </div>
-          <p class="cover-badge"><strong>8</strong><span>Years of<br>industry experience</span></p>
         </div>
 
-        <div class="cover-rooms" data-cover-rooms role="group" aria-label="Explore a Buffalo Stays home" hidden>
-          <button type="button" aria-pressed="true" aria-controls="cover-image" data-room-photo="house-living"
-                  data-room-alt="Living room with exposed beams and doors opening onto a garden">
-            <img src="assets/images/house-living-thumb.webp" width="208" height="142" alt="" decoding="async">
-            <span>Living room</span>
-          </button>
-          <button type="button" aria-pressed="false" aria-controls="cover-image" data-room-photo="house-kitchen"
-                  data-room-alt="White kitchen with a large cooker and a tiled floor">
-            <img src="assets/images/house-kitchen-thumb.webp" width="208" height="142" alt="" decoding="async">
-            <span>Kitchen</span>
-          </button>
-          <button type="button" aria-pressed="false" aria-controls="cover-image" data-room-photo="house-bedroom"
-                  data-room-alt="Double bedroom with wooden flooring and white blinds">
-            <img src="assets/images/house-bedroom-thumb.webp" width="208" height="142" alt="" decoding="async">
-            <span>Bedroom</span>
-          </button>
+        <div class="cover-seal" role="img" aria-label="8 years of industry experience">
+          <span class="seal-core" aria-hidden="true"><strong>8</strong><span>Years of<br>experience</span></span>
+        </div>
+
+        <div class="cover-foot">
+          <div class="cover-rooms" data-cover-rooms role="group" aria-label="Explore a Buffalo Stays home" hidden>
+            <button type="button" aria-pressed="true" aria-controls="cover-slides" data-room>
+              <img src="assets/images/house-living-thumb.webp" width="208" height="142" alt="" decoding="async">
+              <span>Living room</span>
+              <i class="cover-progress"></i>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room>
+              <img src="assets/images/house-kitchen-thumb.webp" width="208" height="142" alt="" decoding="async">
+              <span>Kitchen</span>
+              <i class="cover-progress"></i>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room>
+              <img src="assets/images/house-bedroom-thumb.webp" width="208" height="142" alt="" decoding="async">
+              <span>Bedroom</span>
+              <i class="cover-progress"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="welcome" id="about-preview" aria-labelledby="welcome-title">
-      <div class="welcome-copy">
-        <p class="kicker">About Buffalo Stays</p>
-        <h2 class="section-title" id="welcome-title">More than just accommodation</h2>
-        <div class="body-copy mt-6 grid gap-4">
-          <p>Whether you’re away on business, managing a team of contractors or relocating with family, our furnished apartments and houses give you a comfortable place to settle in.</p>
-          <p>Enjoy the convenience of a hotel with the privacy and space of a home. Choose from flexible weekly, monthly and longer stays, with competitive rates for extended bookings.</p>
+    <section class="section-pad welcome" id="about-preview" aria-labelledby="welcome-title">
+      <div class="shell welcome-layout">
+        <div class="welcome-copy">
+          <h2 class="section-title" id="welcome-title">More than just accommodation</h2>
+          <div class="body-copy mt-6 grid gap-4">
+            <p>Whether you’re away on business, managing a team of contractors or relocating with family, our furnished apartments and houses give you a comfortable place to settle in.</p>
+            <p>Enjoy the convenience of a hotel with the privacy and space of a home. Choose from flexible weekly, monthly and longer stays, with competitive rates for extended bookings.</p>
+          </div>
+          <dl class="stat-row">
+            <div><dt>8</dt><dd>Years of industry experience</dd></div>
+            <div><dt>25</dt><dd>Properties in our wider managed portfolio</dd></div>
+            <div><dt>4</dt><dd>Locations across West London, Hampshire &amp; Surrey</dd></div>
+          </dl>
+          <a class="button button-dark" href="about.html">See more about us</a>
         </div>
-        <a class="button button-paper mt-5" href="about.html">See more about us</a>
+        <figure class="welcome-photos">
+          <div class="welcome-frame">
+            <img class="welcome-room" src="assets/images/warm-living.webp" alt="Living room with a pale sofa and warm lighting"
+                 srcset="assets/images/warm-living-800.webp 800w, assets/images/warm-living.webp 1600w" sizes="(min-width: 57rem) 60vw, 120vw"
+                 width="1600" height="1066" loading="lazy" decoding="async">
+          </div>
+          <img class="welcome-detail" src="assets/images/country-dining.webp" alt="Breakfast laid out on the dining table at the same home" width="1600" height="1013" loading="lazy" decoding="async">
+        </figure>
       </div>
-      <figure class="welcome-photos">
-        <img class="welcome-room" src="assets/images/warm-living.webp" alt="Living room with a pale sofa and warm lighting"
-             srcset="assets/images/warm-living-800.webp 800w, assets/images/warm-living.webp 1600w" sizes="(min-width: 57rem) 50vw, 100vw"
-             width="1600" height="1066" loading="lazy" decoding="async">
-        <img class="welcome-detail" src="assets/images/country-dining.webp" alt="Breakfast laid out on the dining table at the same home" width="1600" height="1013" loading="lazy" decoding="async">
-      </figure>
     </section>
 
-    <section class="section-pad bg-linen" id="our-properties" aria-labelledby="our-properties-title">
+    <section class="section-pad estates" id="our-properties" aria-labelledby="our-properties-title">
       <div class="shell">
-        <div class="card-section-heading">
-          <h2 class="section-title" id="our-properties-title">Our properties</h2>
+        <div class="split-heading">
+          <div>
+            <h2 class="section-title" id="our-properties-title">Our properties</h2>
+          </div>
+          <p class="body-copy">See a selection of our furnished apartments and houses. Ask us which homes are available for your dates.</p>
         </div>
-        <div class="property-grid mt-8 lg:mt-11">
-          <article class="property-card">
-            <a class="gallery-link" href="stays/two-bedroom-flat.html" aria-label="See more about the two-bedroom flat">
-              <div class="gallery-cover">
-                <img src="assets/images/flat-dining.webp" alt="Dining area with a long wooden table and a desk by the window" width="941" height="623" loading="lazy" decoding="async">
-              </div>
-              <div class="gallery-label">
+        <div class="estate-row" data-estates>
+          <article class="estate is-active">
+            <a class="estate-link" href="stays/two-bedroom-flat.html" aria-label="View details for the two-bedroom flat">
+              <img src="assets/images/flat-dining.webp" alt="Dining area with a long wooden table and a desk by the window" width="941" height="623" loading="lazy" decoding="async">
+              <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
+              <p class="estate-tab" aria-hidden="true"><small>Flat</small>Two-bedroom flat</p>
+              <div class="estate-body">
+                <p class="estate-meta">Flat · 2 bedrooms</p>
                 <h3>Two-bedroom flat</h3>
-                <span class="text-link">See more</span>
+                <p class="estate-text">A furnished flat with a separate lounge, a long dining table and a desk by the window.</p>
+                <span class="estate-cta">View details <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
-          <article class="property-card">
-            <a class="gallery-link" href="stays/three-bedroom-apartment.html" aria-label="See more about the three-bedroom apartment">
-              <div class="gallery-cover">
-                <img src="assets/images/apartment-living.webp" alt="Living room with a grey corner sofa and a fireplace" width="833" height="623" loading="lazy" decoding="async">
-              </div>
-              <div class="gallery-label">
+          <article class="estate">
+            <a class="estate-link" href="stays/three-bedroom-apartment.html" aria-label="View details for the three-bedroom apartment">
+              <img src="assets/images/apartment-living.webp" alt="Living room with a grey corner sofa and a fireplace" width="833" height="623" loading="lazy" decoding="async">
+              <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
+              <p class="estate-tab" aria-hidden="true"><small>Apartment</small>Three-bedroom apartment</p>
+              <div class="estate-body">
+                <p class="estate-meta">Apartment · 3 bedrooms</p>
                 <h3>Three-bedroom apartment</h3>
-                <span class="text-link">See more</span>
+                <p class="estate-text">A furnished apartment with a corner sofa to unwind on, an island kitchen for cooking together and three bedrooms.</p>
+                <span class="estate-cta">View details <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
-          <article class="property-card">
-            <a class="gallery-link" href="stays/four-bedroom-house.html" aria-label="See more about the four-bedroom house">
-              <div class="gallery-cover">
-                <img src="assets/images/large-house-living.webp" alt="A bright living room with leather sofas around a large coffee table" width="1600" height="1033" loading="lazy" decoding="async">
+          <article class="estate">
+            <a class="estate-link" href="stays/three-bedroom-house.html" aria-label="View details for the three-bedroom house">
+              <img src="assets/images/house-kitchen.webp" alt="White kitchen with a large cooker and a tiled floor" width="1280" height="946" loading="lazy" decoding="async">
+              <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
+              <p class="estate-tab" aria-hidden="true"><small>House</small>Three-bedroom house</p>
+              <div class="estate-body">
+                <p class="estate-meta">House · 3 bedrooms</p>
+                <h3>Three-bedroom house</h3>
+                <p class="estate-text">Skylights and exposed beams give the living room an open feel. The kitchen has a large cooker for preparing meals during your stay.</p>
+                <span class="estate-cta">View details <i class="arrow" aria-hidden="true"></i></span>
               </div>
-              <div class="gallery-label">
+            </a>
+          </article>
+          <article class="estate">
+            <a class="estate-link" href="stays/four-bedroom-house.html" aria-label="View details for the four-bedroom house">
+              <img src="assets/images/large-house-living.webp" alt="A bright living room with leather sofas around a large coffee table" width="1600" height="1033" loading="lazy" decoding="async">
+              <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
+              <p class="estate-tab" aria-hidden="true"><small>House</small>Four-bedroom house</p>
+              <div class="estate-body">
+                <p class="estate-meta">House · 4 bedrooms</p>
                 <h3>Four-bedroom house</h3>
-                <span class="text-link">See more</span>
+                <p class="estate-text">A furnished house with a bright lounge and a generous island kitchen for cooking and spending time together.</p>
+                <span class="estate-cta">View details <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
         </div>
-        <p class="section-action"><a class="button button-dark button-wide" href="properties.html#gallery">See more properties</a></p>
+        <p class="section-action"><a class="button button-light" href="properties.html#gallery">See more properties</a></p>
       </div>
     </section>
 
-    <section class="section-pad" id="benefits" aria-labelledby="benefits-title">
-      <div class="shell">
-        <div class="card-section-heading">
+    <section class="section-pad bg-linen" id="benefits" aria-labelledby="benefits-title">
+      <div class="shell benefits-layout">
+        <div class="benefits-intro">
           <h2 class="section-title" id="benefits-title">Benefits of staying with us</h2>
-          <p class="body-copy mt-4">Settle into a furnished home with the flexibility to book around your plans.</p>
+          <p class="body-copy mt-5">Settle into a furnished home with the flexibility to book around your plans.</p>
+          <a class="button button-dark" href="contact.html?purpose=availability#quote">Request availability</a>
         </div>
-        <ul class="benefit-grid mt-8 lg:mt-11">
+        <ul class="benefit-grid">
           <li class="benefit-item">
-            <span class="site-icon" data-icon="calendar-days" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="calendar-days" aria-hidden="true"></span></span>
             <h3>Flexible bookings</h3>
             <p class="body-copy">Stay a few nights, several weeks or a few months, subject to availability.</p>
           </li>
           <li class="benefit-item">
-            <span class="site-icon" data-icon="sofa" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="sofa" aria-hidden="true"></span></span>
             <h3>Space to feel at home</h3>
             <p class="body-copy">Furnished bedrooms, living areas and equipped kitchens give you space to cook and unwind.</p>
           </li>
           <li class="benefit-item">
-            <span class="site-icon" data-icon="wifi" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="wifi" aria-hidden="true"></span></span>
             <h3>Room to work</h3>
             <p class="body-copy">Wi-Fi and dedicated workspaces are available at selected properties.</p>
           </li>
           <li class="benefit-item">
-            <span class="site-icon" data-icon="tag" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="tag" aria-hidden="true"></span></span>
             <h3>Rates for teams and longer stays</h3>
             <p class="body-copy">Ask for a tailored quote for your team, weekly booking or extended project.</p>
           </li>
           <li class="benefit-item">
-            <span class="site-icon" data-icon="car-front" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="car-front" aria-hidden="true"></span></span>
             <h3>Parking options</h3>
             <p class="body-copy">Selected homes offer allocated or on-site parking. Let us know if you need a space.</p>
           </li>
           <li class="benefit-item">
-            <span class="site-icon" data-icon="headset" aria-hidden="true"></span>
+            <span class="benefit-icon"><span class="site-icon" data-icon="headset" aria-hidden="true"></span></span>
             <h3>Guest assistance</h3>
             <p class="body-copy">Get help with booking, check-in and any questions that come up during your stay.</p>
           </li>
         </ul>
-        <p class="section-action"><a class="button button-dark button-wide" href="contact.html?purpose=availability#quote">Request availability</a></p>
       </div>
     </section>
 
-    <section class="section-pad bg-linen" id="stays" aria-labelledby="stays-title">
+    <section class="section-pad" id="stays" aria-labelledby="stays-title">
+      <div class="shell">
+        <div class="split-heading">
+          <div>
+            <h2 class="section-title" id="stays-title">Our guests</h2>
+          </div>
+          <p class="body-copy">A comfortable place to stay for a few nights, several weeks or the length of your project.</p>
+        </div>
+        <div class="host-layout" data-hosts>
+          <ul class="host-list">
+            <li class="host-item is-active">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for contractor stays">
+                <img class="host-thumb" src="assets/images/large-house-kitchen.webp" alt="" width="1600" height="1044" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Contractor stays</h3>
+                  <div class="host-wrap"><p class="host-text">Furnished homes for construction teams, engineers and tradespeople on short assignments or extended projects.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+            <li class="host-item">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for corporate and business stays">
+                <img class="host-thumb" src="assets/images/flat-dining.webp" alt="" width="941" height="623" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Corporate &amp; business stays</h3>
+                  <div class="host-wrap"><p class="host-text">Space to work and unwind for business travellers, visiting employees and teams that need somewhere to stay regularly.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+            <li class="host-item">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for relocation stays">
+                <img class="host-thumb" src="assets/images/about-bedroom.webp" alt="" width="1600" height="1043" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Relocation stays</h3>
+                  <div class="host-wrap"><p class="host-text">A furnished place to settle in while you start a new job, wait for your next home or move with family.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+            <li class="host-item">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for family and extended stays">
+                <img class="host-thumb" src="assets/images/country-dining.webp" alt="" width="1600" height="1013" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Family &amp; extended stays</h3>
+                  <div class="host-wrap"><p class="host-text">Homes with kitchens and room to spend time together while visiting loved ones or staying for several weeks.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+            <li class="host-item">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for healthcare and professional stays">
+                <img class="host-thumb" src="assets/images/apartment-bedroom.webp" alt="" width="825" height="608" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Healthcare &amp; professional stays</h3>
+                  <div class="host-wrap"><p class="host-text">A comfortable base for travelling healthcare professionals, agency staff and others on temporary assignments.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+            <li class="host-item">
+              <a class="host-link" href="properties.html#gallery" aria-label="View properties for insurance and temporary housing">
+                <img class="host-thumb" src="assets/images/flat-living.webp" alt="" width="942" height="623" loading="lazy" decoding="async">
+                <div class="host-copy">
+                  <h3 class="host-title">Insurance &amp; temporary housing</h3>
+                  <div class="host-wrap"><p class="host-text">A furnished place to stay if your home needs repairs or you have to move out unexpectedly.</p></div>
+                </div>
+                <span class="host-go" aria-hidden="true"><i class="arrow"></i></span>
+              </a>
+            </li>
+          </ul>
+          <figure class="host-stage" aria-hidden="true">
+            <img class="is-active" src="assets/images/large-house-kitchen.webp" alt="" width="1600" height="1044" loading="lazy" decoding="async">
+            <img src="assets/images/flat-dining.webp" alt="" width="941" height="623" loading="lazy" decoding="async">
+            <img src="assets/images/about-bedroom.webp" alt="" width="1600" height="1043" loading="lazy" decoding="async">
+            <img src="assets/images/country-dining.webp" alt="" width="1600" height="1013" loading="lazy" decoding="async">
+            <img src="assets/images/apartment-bedroom.webp" alt="" width="825" height="608" loading="lazy" decoding="async">
+            <img src="assets/images/flat-living.webp" alt="" width="942" height="623" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-linen" id="how-it-works" aria-labelledby="steps-title">
       <div class="shell">
         <div class="card-section-heading">
-          <h2 class="section-title" id="stays-title">Our guests</h2>
-          <p class="body-copy mt-4">A comfortable place to stay for a few nights, several weeks or the length of your project.</p>
+          <h2 class="section-title" id="steps-title">How booking works</h2>
         </div>
-        <ul class="guest-grid mt-8 lg:mt-11">
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for contractor stays">
-              <span class="gallery-cover"><img src="assets/images/large-house-kitchen.webp" alt="" width="1600" height="1044" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Contractor stays</h3>
-                <p class="body-copy">Furnished homes for construction teams, engineers and tradespeople on short assignments or extended projects.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
+        <ol class="step-grid">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Share your plans</h3>
+            <p class="body-copy">Send us your dates, location and number of guests by WhatsApp or email.</p>
           </li>
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for corporate and business stays">
-              <span class="gallery-cover"><img src="assets/images/flat-dining.webp" alt="" width="941" height="623" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Corporate &amp; business stays</h3>
-                <p class="body-copy">Space to work and unwind for business travellers, visiting employees and teams that need somewhere to stay regularly.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Get availability and pricing</h3>
+            <p class="body-copy">We check availability and send you a quote, with competitive rates for weekly, monthly and extended stays.</p>
           </li>
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for relocation stays">
-              <span class="gallery-cover"><img src="assets/images/about-bedroom.webp" alt="" width="1600" height="1043" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Relocation stays</h3>
-                <p class="body-copy">A furnished place to settle in while you start a new job, wait for your next home or move with family.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Check in and settle in</h3>
+            <p class="body-copy">Arrive from 4:00 PM to a furnished home equipped with essential household amenities.</p>
           </li>
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for family and extended stays">
-              <span class="gallery-cover"><img src="assets/images/country-dining.webp" alt="" width="1600" height="1013" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Family &amp; extended stays</h3>
-                <p class="body-copy">Homes with kitchens and room to spend time together while visiting loved ones or staying for several weeks.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for healthcare and professional stays">
-              <span class="gallery-cover"><img src="assets/images/apartment-bedroom.webp" alt="" width="825" height="608" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Healthcare &amp; professional stays</h3>
-                <p class="body-copy">A comfortable base for travelling healthcare professionals, agency staff and others on temporary assignments.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="guest-card" href="properties.html#gallery" aria-label="View properties for insurance and temporary housing">
-              <span class="gallery-cover"><img src="assets/images/flat-living.webp" alt="" width="942" height="623" loading="lazy" decoding="async"></span>
-              <div class="guest-card-copy">
-                <h3>Insurance &amp; temporary housing</h3>
-                <p class="body-copy">A furnished place to stay if your home needs repairs or you have to move out unexpectedly.</p>
-                <span class="button button-dark">View properties</span>
-              </div>
-            </a>
-          </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -264,7 +364,7 @@
     <div class="shell footer-main">
       <div class="footer-identity">
         <a class="brand footer-brand" href="index.html" aria-label="Buffalo Stays home">
-          <img src="assets/logo.png" width="754" height="440" alt="" loading="lazy" decoding="async">
+          <img src="assets/logo-white.png" width="754" height="440" alt="" loading="lazy" decoding="async">
         </a>
         <p>Furnished homes for work trips, relocations and longer stays.</p>
       </div>

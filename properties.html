@@ -20,43 +20,66 @@
       </div>
     </div>
     <div class="header-bar">
-    <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="Buffalo Stays home">
-        <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
-        <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="about.html">About Us</a>
-        <a class="nav-link" href="properties.html" aria-current="page">Our Properties</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </nav>
-      <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
-      <details class="mobile-menu">
-        <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
-        <nav aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="properties.html" aria-current="page">Our Properties</a>
-          <a href="contact.html">Contact</a>
-          <a class="button button-light" href="contact.html#quote">Enquire now</a>
+      <div class="shell header-inner">
+        <a class="brand" href="index.html" aria-label="Buffalo Stays home">
+          <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
+          <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <div class="nav-track">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="about.html">About Us</a>
+            <div class="nav-group">
+              <a class="nav-link" href="properties.html" aria-current="page">Our Properties</a>
+              <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-properties" aria-label="Show properties"></button>
+              <div class="nav-panel" id="nav-properties">
+                <div class="nav-panel-inner">
+                  <ul class="nav-homes">
+                    <li><a class="nav-home" href="stays/two-bedroom-flat.html"><img src="assets/images/nav-two-bedroom-flat.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Two-bedroom flat</strong><small>Flat · 2 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-apartment.html"><img src="assets/images/nav-three-bedroom-apartment.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom apartment</strong><small>Apartment · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-house.html"><img src="assets/images/nav-three-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom house</strong><small>House · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/four-bedroom-house.html"><img src="assets/images/nav-four-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Four-bedroom house</strong><small>House · 4 bedrooms</small></a></li>
+                  </ul>
+                  <p class="nav-panel-foot"><span>Furnished houses and apartments in West London, Hampshire and Surrey.</span><a href="properties.html">View all properties <i class="arrow" aria-hidden="true"></i></a></p>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="contact.html">Contact</a>
+          </div>
         </nav>
-      </details>
-    </div>
+        <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
+        <details class="mobile-menu">
+          <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
+          <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="properties.html" aria-current="page">Our Properties</a>
+            <ul class="mobile-homes">
+              <li><a href="stays/two-bedroom-flat.html">Two-bedroom flat</a></li>
+              <li><a href="stays/three-bedroom-apartment.html">Three-bedroom apartment</a></li>
+              <li><a href="stays/three-bedroom-house.html">Three-bedroom house</a></li>
+              <li><a href="stays/four-bedroom-house.html">Four-bedroom house</a></li>
+            </ul>
+            <a href="contact.html">Contact</a>
+            <a class="button button-light" href="contact.html#quote">Enquire now</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="shell property-hero" aria-labelledby="properties-title">
-      <div>
-        <p class="kicker icon-line"><span class="site-icon" data-icon="house" aria-hidden="true"></span>Our properties</p>
-        <h1 class="page-title" id="properties-title">Find your next stay</h1>
-      </div>
-      <div>
-        <p class="hero-description">Furnished houses and apartments in West London, Hampshire and Surrey, with flexible options for short and extended stays.</p>
-        <div class="hero-actions flex flex-wrap gap-x-5 gap-y-1">
-          <a class="button button-dark" href="contact.html?purpose=availability#quote">Request availability</a>
-          <a class="text-link" href="#gallery">Browse properties</a>
+    <section class="page-band" aria-labelledby="properties-title">
+      <div class="shell property-hero">
+        <div>
+          <h1 class="page-title" id="properties-title">Find your next stay</h1>
+        </div>
+        <div>
+          <p class="hero-description">Furnished houses and apartments in West London, Hampshire and Surrey, with flexible options for short and extended stays.</p>
+          <div class="hero-actions flex flex-wrap gap-x-5 gap-y-1">
+            <a class="button button-light" href="contact.html?purpose=availability#quote">Request availability</a>
+            <a class="text-link" href="#gallery">Browse properties</a>
+          </div>
         </div>
       </div>
     </section>
@@ -112,7 +135,7 @@
     <div class="shell footer-main">
       <div class="footer-identity">
         <a class="brand footer-brand" href="index.html" aria-label="Buffalo Stays home">
-          <img src="assets/logo.png" width="754" height="440" alt="" loading="lazy" decoding="async">
+          <img src="assets/logo-white.png" width="754" height="440" alt="" loading="lazy" decoding="async">
         </a>
         <p>Furnished homes for work trips, relocations and longer stays.</p>
       </div>

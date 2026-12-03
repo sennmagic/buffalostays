@@ -1,3 +1,19 @@
+const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const siteHeader = document.querySelector('.site-header');
+
+if (siteHeader) {
+  // The contact strip scrolls away; its height tells the sticky header how far to tuck up.
+  const strip = siteHeader.querySelector('.top-strip');
+  const stripHeight = () => strip?.offsetHeight ?? 0;
+  const measure = () => siteHeader.style.setProperty('--strip-height', `${stripHeight()}px`);
+  const mark = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > stripHeight() + 8);
+
+  measure();
+  mark();
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', mark, { passive: true });
+}
+
 const mobileMenu = document.querySelector('.mobile-menu');
 
 mobileMenu?.addEventListener('keydown', (event) => {
@@ -15,32 +31,111 @@ document.addEventListener('pointerdown', (event) => {
   if (mobileMenu?.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
 });
 
+// Properties menu in the navbar: CSS opens it on hover; the arrow button opens it for keyboard and touch.
+for (const group of document.querySelectorAll('.nav-group')) {
+  const toggle = group.querySelector('.nav-toggle');
+  const panel = group.querySelector('.nav-panel');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Hide properties' : 'Show properties');
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  group.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (panel.contains(document.activeElement)) toggle.focus();
+    setOpen(false);
+  });
+  group.addEventListener('focusout', (event) => {
+    if (!group.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!group.contains(event.target)) setOpen(false);
+  });
+}
+
 const coverRooms = document.querySelector('[data-cover-rooms]');
 
 if (coverRooms) {
-  const coverImage = document.querySelector('#cover-image');
-  const initialSources = coverImage.getAttribute('srcset');
-  const firstRoom = coverRooms.querySelector('[aria-pressed="true"]');
-  let selectedRoom = firstRoom;
+  const slides = Array.from(document.querySelectorAll('#cover-slides .cover-image'));
+  const rooms = Array.from(coverRooms.querySelectorAll('[data-room]'));
+  let current = 0;
 
-  coverRooms.addEventListener('click', (event) => {
-    const room = event.target.closest('[data-room-photo]');
-    if (!room || room === selectedRoom) return;
+  // The later slides start as thumbnails and take their full photo once it is wanted.
+  const loadSlide = (slide) => {
+    if (!slide.dataset.src) return;
+    slide.src = slide.dataset.src;
+    delete slide.dataset.src;
+  };
 
-    selectedRoom.setAttribute('aria-pressed', 'false');
-    room.setAttribute('aria-pressed', 'true');
-    selectedRoom = room;
-    coverImage.src = `assets/images/${room.dataset.roomPhoto}.webp`;
-    coverImage.alt = room.dataset.roomAlt;
+  const showSlide = (index) => {
+    if (index === current) return;
+    rooms[current].setAttribute('aria-pressed', 'false');
+    slides[current].classList.remove('is-active');
+    slides[current].setAttribute('aria-hidden', 'true');
+    current = index;
+    loadSlide(slides[current]);
+    rooms[current].setAttribute('aria-pressed', 'true');
+    slides[current].classList.add('is-active');
+    slides[current].removeAttribute('aria-hidden');
+  };
 
-    if (room === firstRoom) {
-      coverImage.setAttribute('srcset', initialSources);
-    } else {
-      coverImage.removeAttribute('srcset');
-    }
+  rooms.forEach((room, index) => room.addEventListener('click', () => showSlide(index)));
+
+  // The progress line under the current room doubles as the slideshow timer.
+  coverRooms.addEventListener('animationend', (event) => {
+    if (event.target.classList.contains('cover-progress')) showSlide((current + 1) % slides.length);
   });
 
+  window.addEventListener('load', () => slides.forEach(loadSlide));
+
+  if (allowMotion && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      coverRooms.toggleAttribute('data-autoplay', entry.isIntersecting);
+    }, { threshold: 0.2 }).observe(document.querySelector('.home-cover'));
+  }
+
   coverRooms.hidden = false;
+}
+
+// Property panels: the one under the pointer, or holding focus, opens.
+for (const row of document.querySelectorAll('[data-estates]')) {
+  const estates = Array.from(row.querySelectorAll('.estate'));
+  const open = (estate) => {
+    for (const item of estates) item.classList.toggle('is-active', item === estate);
+  };
+
+  for (const estate of estates) {
+    estate.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') open(estate);
+    });
+    estate.addEventListener('focusin', () => open(estate));
+  }
+}
+
+// Guest list: the row under the pointer, or holding focus, sets the photo beside it.
+const hosts = document.querySelector('[data-hosts]');
+
+if (hosts) {
+  const items = Array.from(hosts.querySelectorAll('.host-item'));
+  const photos = Array.from(hosts.querySelectorAll('.host-stage img'));
+  const count = hosts.querySelector('.host-count');
+  const pad = (number) => String(number).padStart(2, '0');
+
+  const choose = (index) => {
+    items.forEach((item, position) => item.classList.toggle('is-active', position === index));
+    photos.forEach((photo, position) => photo.classList.toggle('is-active', position === index));
+    if (count) count.textContent = `${pad(index + 1)} / ${pad(items.length)}`;
+  };
+
+  items.forEach((item, index) => {
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') choose(index);
+    });
+    item.addEventListener('focusin', () => choose(index));
+  });
+
+  hosts.dataset.enhanced = '';
 }
 
 const photoDialog = document.querySelector('#photo-dialog');
@@ -189,13 +284,11 @@ if (quoteForm) {
   quoteForm.hidden = false;
 }
 
-const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 if (allowMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll([
-    '.card-section-heading', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
-    '.property-card', '.gallery-card', '.benefit-item', '.guest-grid > li', '.about-hero-layout',
-    '.about-story > div:first-child', '.about-panel', '.enquiry-inner > *', '.quote-panel',
+    '.card-section-heading', '.split-heading > *', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
+    '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.step', '.gallery-card',
+    '.about-story > div:first-child', '.value', '.value-photo', '.guest-row', '.enquiry-inner', '.quote-panel',
     '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
   ].join(','));
 
@@ -209,9 +302,11 @@ if (allowMotion && 'IntersectionObserver' in window) {
 
   for (const target of revealTargets) {
     // Siblings arrive one after another, so a row of cards reads left to right.
-    const position = Array.from(target.parentElement.children).indexOf(target);
+    const member = target.matches('.estate-link') ? target.parentElement : target;
+    const position = Array.from(member.parentElement.children).indexOf(member);
     target.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 90}ms`);
-    target.classList.add('reveal');
+    // The photo collage choreographs its own pieces rather than fading in as one block.
+    target.classList.add(target.matches('.welcome-photos') ? 'reveal-figure' : 'reveal');
     revealObserver.observe(target);
   }
 
@@ -223,7 +318,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
       const total = Number(figure.textContent);
       const started = performance.now();
       const tick = (now) => {
-        const progress = Math.min((now - started) / 1200, 1);
+        const progress = Math.min((now - started) / 1400, 1);
         figure.textContent = Math.round(total * (1 - (1 - progress) ** 3));
         if (progress < 1) requestAnimationFrame(tick);
       };
@@ -231,18 +326,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
     }
   }, { threshold: 0.6 });
 
-  for (const figure of document.querySelectorAll('.portfolio-stats dt')) {
+  for (const figure of document.querySelectorAll('.portfolio-stats dt, .stat-row dt')) {
     if (/^\d+$/.test(figure.textContent.trim())) figures.observe(figure);
   }
-}
-
-if (allowMotion && coverRooms) {
-  const coverImage = document.querySelector('#cover-image');
-  coverRooms.addEventListener('click', (event) => {
-    if (!event.target.closest('[data-room-photo]')) return;
-    coverImage.animate(
-      [{ opacity: 0.25, scale: 1.05 }, { opacity: 1, scale: 1 }],
-      { duration: 700, easing: 'cubic-bezier(.2, .7, .2, 1)' },
-    );
-  });
 }

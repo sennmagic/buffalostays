@@ -12,7 +12,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header site-header--overlay" id="top">
     <div class="top-strip">
       <div class="shell">
         <a class="strip-link" href="mailto:enquiries@buffalostyas.co.uk"><span class="strip-chip"><span class="site-icon" data-icon="mail" aria-hidden="true"></span></span>enquiries@buffalostyas.co.uk</a>
@@ -20,50 +20,71 @@
       </div>
     </div>
     <div class="header-bar">
-    <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="Buffalo Stays home">
-        <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
-        <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="about.html" aria-current="page">About Us</a>
-        <a class="nav-link" href="properties.html">Our Properties</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </nav>
-      <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
-      <details class="mobile-menu">
-        <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
-        <nav aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="about.html" aria-current="page">About Us</a>
-          <a href="properties.html">Our Properties</a>
-          <a href="contact.html">Contact</a>
-          <a class="button button-light" href="contact.html#quote">Enquire now</a>
+      <div class="shell header-inner">
+        <a class="brand" href="index.html" aria-label="Buffalo Stays home">
+          <img src="assets/logo-mark-white.png" width="323" height="160" alt="">
+          <span class="wordmark" aria-hidden="true">Buffalo Stays</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <div class="nav-track">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="about.html" aria-current="page">About Us</a>
+            <div class="nav-group">
+              <a class="nav-link" href="properties.html">Our Properties</a>
+              <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-properties" aria-label="Show properties"></button>
+              <div class="nav-panel" id="nav-properties">
+                <div class="nav-panel-inner">
+                  <ul class="nav-homes">
+                    <li><a class="nav-home" href="stays/two-bedroom-flat.html"><img src="assets/images/nav-two-bedroom-flat.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Two-bedroom flat</strong><small>Flat · 2 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-apartment.html"><img src="assets/images/nav-three-bedroom-apartment.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom apartment</strong><small>Apartment · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/three-bedroom-house.html"><img src="assets/images/nav-three-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Three-bedroom house</strong><small>House · 3 bedrooms</small></a></li>
+                    <li><a class="nav-home" href="stays/four-bedroom-house.html"><img src="assets/images/nav-four-bedroom-house.webp" alt="" width="400" height="267" loading="lazy" decoding="async"><strong>Four-bedroom house</strong><small>House · 4 bedrooms</small></a></li>
+                  </ul>
+                  <p class="nav-panel-foot"><span>Furnished houses and apartments in West London, Hampshire and Surrey.</span><a href="properties.html">View all properties <i class="arrow" aria-hidden="true"></i></a></p>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="contact.html">Contact</a>
+          </div>
         </nav>
-      </details>
-    </div>
+        <a class="button button-light header-action" href="contact.html#quote">Enquire now</a>
+        <details class="mobile-menu">
+          <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
+          <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html" aria-current="page">About Us</a>
+            <a href="properties.html">Our Properties</a>
+            <ul class="mobile-homes">
+              <li><a href="stays/two-bedroom-flat.html">Two-bedroom flat</a></li>
+              <li><a href="stays/three-bedroom-apartment.html">Three-bedroom apartment</a></li>
+              <li><a href="stays/three-bedroom-house.html">Three-bedroom house</a></li>
+              <li><a href="stays/four-bedroom-house.html">Four-bedroom house</a></li>
+            </ul>
+            <a href="contact.html">Contact</a>
+            <a class="button button-light" href="contact.html#quote">Enquire now</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="about-title">
-      <div class="shell">
-        <p class="kicker">About Buffalo Stays</p>
+    <section class="about-cover" aria-labelledby="about-title">
+      <div class="about-cover-media">
+        <img src="assets/images/large-house-living.webp" alt="A bright living room with leather sofas around a large coffee table" width="1600" height="1033" fetchpriority="high">
+      </div>
+      <div class="shell about-cover-stage">
         <h1 class="page-title" id="about-title">Your partner in serviced accommodation</h1>
-        <div class="about-hero-layout">
-          <figure class="about-photo">
-            <img src="assets/images/about-bedroom.webp" alt="Furnished bedroom with a double bed, a bedside lamp and an arch-shaped mirror" width="1600" height="1043" fetchpriority="high">
-          </figure>
-          <dl class="portfolio-stats">
-            <div><dt>8</dt><dd>Years of industry experience</dd></div>
-            <div><dt>25</dt><dd>Properties in our wider managed portfolio</dd></div>
-          </dl>
-        </div>
+        <p class="about-lead-copy">Furnished homes for work trips, relocations and longer stays.</p>
+        <dl class="portfolio-stats">
+          <div><dt>8</dt><dd>Years of industry experience</dd></div>
+          <div><dt>25</dt><dd>Properties in our wider managed portfolio</dd></div>
+          <div><dt>4</dt><dd>Locations across West London, Hampshire &amp; Surrey</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="about-details section-pad bg-linen" aria-labelledby="about-story-title">
+    <section class="about-details section-pad" aria-labelledby="about-story-title">
       <div class="shell about-story">
         <div>
           <h2 class="section-title" id="about-story-title">Making stays away easier</h2>
@@ -71,21 +92,90 @@
             <p>Buffalo Stays is a UK serviced accommodation provider specialising in fully furnished homes for contractors, corporate travellers, relocating professionals and families.</p>
             <p>We make staying away from home easier with reliable accommodation and clear communication, from the first enquiry through to check-out. Whether you’re with us on a short business visit or a long-term project, you’ll have a comfortable base for your time away.</p>
           </div>
+          <a class="button button-dark about-story-action" href="contact.html#quote">Enquire now</a>
         </div>
-        <div class="about-grid">
-          <article class="about-panel">
-            <h3 class="icon-line"><span class="site-icon" data-icon="target" aria-hidden="true"></span>Our mission</h3>
-            <p class="body-copy mt-4">We provide dependable, comfortable and flexible serviced accommodation for people travelling for work, contractors on assignment and guests relocating.</p>
-          </article>
-          <article class="about-panel">
-            <h3 class="icon-line"><span class="site-icon" data-icon="heart-handshake" aria-hidden="true"></span>Our promise</h3>
-            <p class="body-copy mt-4">Comfort, convenience and a home away from home on every stay.</p>
-          </article>
-        </div>
+        <figure class="welcome-photos">
+          <div class="welcome-frame">
+            <img class="welcome-room" src="assets/images/about-bedroom.webp" alt="Furnished bedroom with a double bed, a bedside lamp and an arch-shaped mirror"
+                 width="1600" height="1043" loading="lazy" decoding="async">
+          </div>
+          <img class="welcome-detail" src="assets/images/large-house-kitchen.webp" alt="Kitchen with a large central island, pendant lighting and a range cooker" width="1600" height="1044" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
-    <section class="enquiry-band" aria-labelledby="enquiry-title">
+    <section class="section-pad bg-linen" aria-label="Our mission and our promise">
+      <div class="shell value-bento">
+        <article class="value value--dark">
+          <span class="value-icon"><span class="site-icon" data-icon="target" aria-hidden="true"></span></span>
+          <h2>Our mission</h2>
+          <p>We provide dependable, comfortable and flexible serviced accommodation for people travelling for work, contractors on assignment and guests relocating.</p>
+        </article>
+        <figure class="value-photo">
+          <img src="assets/images/flat-bedroom.webp" alt="Bedroom with a double bed, yellow cushions and a wall-mounted television" width="937" height="631" loading="lazy" decoding="async">
+        </figure>
+        <article class="value">
+          <span class="value-icon"><span class="site-icon" data-icon="heart-handshake" aria-hidden="true"></span></span>
+          <h2>Our promise</h2>
+          <p>Comfort, convenience and a home away from home on every stay.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad" aria-labelledby="about-guests-title">
+      <div class="shell">
+        <div class="split-heading">
+          <h2 class="section-title" id="about-guests-title">Our guests</h2>
+          <p class="body-copy">A comfortable place to stay for a few nights, several weeks or the length of your project.</p>
+        </div>
+        <ul class="guest-rows">
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="hard-hat" aria-hidden="true"></span></span>
+            <div>
+              <h3>Contractor stays</h3>
+              <p class="body-copy">Furnished homes for construction teams, engineers and tradespeople on short assignments or extended projects.</p>
+            </div>
+          </li>
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="briefcase-business" aria-hidden="true"></span></span>
+            <div>
+              <h3>Corporate &amp; business stays</h3>
+              <p class="body-copy">Space to work and unwind for business travellers, visiting employees and teams that need somewhere to stay regularly.</p>
+            </div>
+          </li>
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="key-round" aria-hidden="true"></span></span>
+            <div>
+              <h3>Relocation stays</h3>
+              <p class="body-copy">A furnished place to settle in while you start a new job, wait for your next home or move with family.</p>
+            </div>
+          </li>
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="users-round" aria-hidden="true"></span></span>
+            <div>
+              <h3>Family &amp; extended stays</h3>
+              <p class="body-copy">Homes with kitchens and room to spend time together while visiting loved ones or staying for several weeks.</p>
+            </div>
+          </li>
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="heart-pulse" aria-hidden="true"></span></span>
+            <div>
+              <h3>Healthcare &amp; professional stays</h3>
+              <p class="body-copy">A comfortable base for travelling healthcare professionals, agency staff and others on temporary assignments.</p>
+            </div>
+          </li>
+          <li class="guest-row">
+            <span class="benefit-icon"><span class="site-icon" data-icon="shield-check" aria-hidden="true"></span></span>
+            <div>
+              <h3>Insurance &amp; temporary housing</h3>
+              <p class="body-copy">A furnished place to stay if your home needs repairs or you have to move out unexpectedly.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="enquiry-band enquiry-band--spaced" aria-labelledby="enquiry-title">
       <div class="shell enquiry-inner">
         <div>
           <span class="site-icon section-mark" data-icon="key-round" aria-hidden="true"></span>
@@ -101,7 +191,7 @@
     <div class="shell footer-main">
       <div class="footer-identity">
         <a class="brand footer-brand" href="index.html" aria-label="Buffalo Stays home">
-          <img src="assets/logo.png" width="754" height="440" alt="" loading="lazy" decoding="async">
+          <img src="assets/logo-white.png" width="754" height="440" alt="" loading="lazy" decoding="async">
         </a>
         <p>Furnished homes for work trips, relocations and longer stays.</p>
       </div>
