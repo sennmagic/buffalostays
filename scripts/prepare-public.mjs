@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 const projectDirectory = realpathSync(new URL("../", import.meta.url));
 const outputDirectory = join(projectDirectory, "public");
-const siteEntries = ["index.html", "about.html", "properties.html", "contact.html", "assets", "stays"];
+const siteEntries = ["index.html", "about.html", "properties.html", "contact.html", "blogs.html", "assets", "stays"];
 
 const existingOutput = lstatSync(outputDirectory, { throwIfNoEntry: false });
 if (existingOutput && !existingOutput.isDirectory()) {

@@ -54,6 +54,34 @@ for (const group of document.querySelectorAll('.nav-group')) {
   });
 }
 
+// Phone action bar: slides up once the visitor has started down the page.
+const dock = document.querySelector('.dock');
+
+if (dock) {
+  document.documentElement.classList.add('has-dock');
+  const place = () => dock.classList.toggle('is-shown', window.scrollY > 260);
+  place();
+  window.addEventListener('scroll', place, { passive: true });
+}
+
+// Swipe rails: a bar under each scrolling row shows the position along it.
+for (const rail of document.querySelectorAll('.estate-row, .host-list, .stay-tiles')) {
+  const bar = document.createElement('div');
+  bar.className = 'rail-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.append(document.createElement('i'));
+  rail.after(bar);
+  const update = () => {
+    const range = rail.scrollWidth - rail.clientWidth;
+    bar.hidden = range < 8;
+    if (range >= 8) bar.style.setProperty('--p', Math.max(rail.clientWidth / rail.scrollWidth, (rail.scrollLeft + rail.clientWidth) / rail.scrollWidth).toFixed(3));
+  };
+  update();
+  rail.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+// end rails
+
 const coverRooms = document.querySelector('[data-cover-rooms]');
 
 if (coverRooms) {
@@ -202,13 +230,12 @@ if (quoteForm) {
   const email = document.querySelector('#contact-email').href;
   const whatsapp = document.querySelector('#contact-whatsapp').href;
   const purposes = new Map([
-    ['corporate', 'Request a Corporate Quote'],
-    ['contractor', 'Request a Contractor Quote'],
-    ['availability', 'Request Property Availability'],
-    ['relocation', 'Enquire About Relocation'],
-    ['family', 'Enquire About a Family or Extended Stay'],
-    ['healthcare', 'Enquire About a Healthcare or Professional Stay'],
-    ['insurance', 'Enquire About Temporary Housing'],
+    ['corporate', 'Business and Corporate Enquiry'],
+    ['contractor', 'Contractor Accommodation Enquiry'],
+    ['availability', 'Ask About Availability'],
+    ['relocation', 'Relocation and Temporary Housing Enquiry'],
+    ['family', 'Family Stay Enquiry'],
+    ['long-stay', 'Request a Long-Stay Quote'],
   ]);
   const purpose = purposes.get(query.get('purpose'));
   const properties = new Map([
@@ -267,6 +294,7 @@ if (quoteForm) {
       `Company or contact name: ${details.get('contact-name').trim()}`,
       property ? `Property: ${property}` : `Preferred location: ${locationField.selectedOptions[0].text}`,
       `Number of guests: ${details.get('guests')}`,
+      ...(details.get('bedrooms') ? [`Bedrooms required: ${details.get('bedrooms')}`] : []),
       `Check-in: ${displayDate.format(checkIn.valueAsNumber)}`,
       `Check-out: ${displayDate.format(checkOut.valueAsNumber)}`,
       ...(requirements ? [`Additional requirements: ${requirements}`] : []),
@@ -287,10 +315,31 @@ if (quoteForm) {
 if (allowMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll([
     '.card-section-heading', '.split-heading > *', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
-    '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.step', '.gallery-card',
+    '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.gallery-card', '.statement-layout > *', '.stat-row',
+    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *',
     '.about-story > div:first-child', '.value', '.value-photo', '.guest-row', '.enquiry-inner', '.quote-panel',
     '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
   ].join(','));
+
+  // Headlines: wrap each word so it can rise out of its own line.
+  const headlines = document.querySelectorAll('.cover-title, .page-title, .section-title, .statement-lead, .value h2');
+  for (const headline of headlines) {
+    if (headline.children.length) continue;
+    const words = headline.textContent.trim().split(/\s+/);
+    headline.setAttribute('aria-label', headline.textContent.trim());
+    headline.textContent = '';
+    words.forEach((word, index) => {
+      const outer = document.createElement('span');
+      const inner = document.createElement('span');
+      outer.className = 'word';
+      outer.setAttribute('aria-hidden', 'true');
+      outer.style.setProperty('--w', index);
+      inner.textContent = word;
+      outer.append(inner);
+      headline.append(outer, ' ');
+    });
+    headline.classList.add('split-words');
+  }
 
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -310,6 +359,19 @@ if (allowMotion && 'IntersectionObserver' in window) {
     revealObserver.observe(target);
   }
 
+  // Pieces with their own choreography: headlines, heading rules, cell grids and photos.
+  const staged = [
+    ['.split-words', ''], ['.split-heading', 'rule-draw'], ['.spec-grid, .amenity-grid, .chip-list', 'cascade'],
+    ['.value-photo, .journal-card .gallery-cover, .gallery-card .gallery-cover, .stay-photo .gallery-cover', 'reveal-photo'],
+  ];
+  for (const [selector, name] of staged) {
+    for (const piece of document.querySelectorAll(selector)) {
+      if (name) piece.classList.add(name);
+      Array.from(piece.children).forEach((child, index) => child.style.setProperty('--n', index));
+      revealObserver.observe(piece);
+    }
+  }
+
   const figures = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -326,7 +388,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
     }
   }, { threshold: 0.6 });
 
-  for (const figure of document.querySelectorAll('.portfolio-stats dt, .stat-row dt')) {
+  for (const figure of document.querySelectorAll('.portfolio-stats dt, .stat-row dt, .glance-figure')) {
     if (/^\d+$/.test(figure.textContent.trim())) figures.observe(figure);
   }
 }
