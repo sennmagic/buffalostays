@@ -2,15 +2,9 @@ const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').match
 const siteHeader = document.querySelector('.site-header');
 
 if (siteHeader) {
-  // The contact strip scrolls away; its height tells the sticky header how far to tuck up.
-  const strip = siteHeader.querySelector('.top-strip');
-  const stripHeight = () => strip?.offsetHeight ?? 0;
-  const measure = () => siteHeader.style.setProperty('--strip-height', `${stripHeight()}px`);
-  const mark = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > stripHeight() + 8);
+  const mark = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
 
-  measure();
   mark();
-  window.addEventListener('resize', measure);
   window.addEventListener('scroll', mark, { passive: true });
 }
 
@@ -244,6 +238,7 @@ if (quoteForm) {
     ['relocation', 'Relocation and Temporary Housing Enquiry'],
     ['family', 'Family Stay Enquiry'],
     ['long-stay', 'Request a Long-Stay Quote'],
+    ['personalised-quote', 'Request Your Personalised Quote'],
   ]);
   const purpose = purposes.get(query.get('purpose'));
   const properties = new Map([

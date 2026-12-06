@@ -13,12 +13,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <div class="top-strip">
-      <div class="shell">
-        <a class="strip-link" href="mailto:enquiries@buffalostays.co.uk"><span class="strip-chip"><span class="site-icon" data-icon="mail" aria-hidden="true"></span></span>enquiries@buffalostays.co.uk</a>
-        <a class="strip-link" href="https://wa.me/447417397150"><span class="strip-chip"><span class="site-icon" data-icon="message-circle" aria-hidden="true"></span></span>+44 7417 397150</a>
-      </div>
-    </div>
     <div class="header-bar">
       <div class="shell header-inner">
         <a class="brand" href="index.html" aria-label="Buffalo Stays home">
@@ -85,10 +79,10 @@
             <span class="site-icon" data-icon="mail" aria-hidden="true"></span>
             <div><strong>Email</strong><span class="contact-value">enquiries@buffalostays.co.uk</span></div>
           </a>
-          <div class="contact-method">
+          <a class="contact-method" href="#contact-map">
             <span class="site-icon" data-icon="map-pin" aria-hidden="true"></span>
             <div><strong>Where we operate</strong><span class="contact-value contact-value--plain">Surrey, Hampshire, West London and selected surrounding locations across the UK.</span></div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -158,6 +152,23 @@
         </ul>
       </div>
       <a class="button button-dark" href="contact.html?purpose=long-stay#quote">Request a long-stay quote</a>
+    </section>
+
+    <section class="shell contact-map" id="contact-map" aria-labelledby="contact-map-title">
+      <div class="split-heading">
+        <div>
+          <h2 class="section-title" id="contact-map-title">Our Locations</h2>
+          <p class="body-copy mt-4">Explore our main accommodation areas across Surrey, Hampshire and West London, including Camberley, Aldershot, Uxbridge, Hayes and Northolt.</p>
+        </div>
+        <a class="button button-paper" href="https://www.openstreetmap.org/#map=10/51.405/-0.575">View larger map</a>
+      </div>
+      <iframe
+        class="contact-map-frame"
+        title="Map of Buffalo Stays’ accommodation areas in Surrey, Hampshire and West London"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-0.83%2C51.22%2C-0.32%2C51.59&amp;layer=mapnik"
+        width="1200"
+        height="460"
+        loading="lazy"></iframe>
     </section>
   </main>
 
