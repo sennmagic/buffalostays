@@ -28,7 +28,7 @@
           <div class="nav-track">
             <a class="nav-link" href="index.html" aria-current="page">Home</a>
             <div class="nav-group">
-              <a class="nav-link" href="properties.html">Our Portfolio</a>
+              <a class="nav-link" href="properties.html">Types of Properties</a>
               <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-properties" aria-label="Show properties"></button>
               <div class="nav-panel" id="nav-properties">
                 <div class="nav-panel-inner">
@@ -52,7 +52,7 @@
           <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
           <nav aria-label="Main navigation">
             <a href="index.html" aria-current="page">Home</a>
-            <a href="properties.html">Our Portfolio</a>
+            <a href="properties.html">Types of Properties</a>
             <ul class="mobile-homes">
               <li><a href="stays/two-bedroom-flat.html">Two-bedroom flat</a></li>
               <li><a href="stays/three-bedroom-apartment.html">Three-bedroom apartment</a></li>
@@ -70,9 +70,16 @@
   </header>
 
   <main id="main">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="shell hero-layout">
-        <div class="hero-copy">
+    <section class="home-cover" aria-labelledby="home-title">
+      <div class="cover-slides" id="cover-slides">
+        <img class="cover-image is-active" src="assets/images/hero-1.webp" srcset="assets/images/hero-1-900.webp 900w, assets/images/hero-1.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Bright living room with armchairs, a sofa and large windows" fetchpriority="high">
+        <img class="cover-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/images/hero-2.webp" width="1920" height="1280" alt="Kitchen with a marble island, brass pendant lights and grey cabinets" aria-hidden="true" decoding="async">
+        <img class="cover-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/images/hero-3.webp" width="1920" height="1280" alt="Living room with a corner sofa and floor-to-ceiling windows" aria-hidden="true" decoding="async">
+        <img class="cover-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/images/hero-4.webp" width="1920" height="1281" alt="Open-plan kitchen and dining area with a long island" aria-hidden="true" decoding="async">
+        <img class="cover-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/images/hero-5.webp" width="1920" height="1440" alt="Furnished living room with a leather sofa and tall windows" aria-hidden="true" decoding="async">
+      </div>
+      <div class="shell cover-stage">
+        <div class="cover-copy">
           <h1 id="home-title" class="cover-title">Feel at Home, Wherever Your Journey Takes You.</h1>
           <p class="cover-subtitle">Discover comfortable, fully furnished serviced accommodation across Surrey, Hampshire, West London and surrounding areas.</p>
           <div class="cover-actions">
@@ -80,12 +87,18 @@
             <a class="button button-ghost" href="contact.html#quote">Enquire about your stay</a>
           </div>
         </div>
-        <div class="hero-arches">
-          <figure class="arch"><img src="assets/images/warm-living.webp" srcset="assets/images/warm-living-800.webp 800w, assets/images/warm-living.webp 1600w" sizes="(min-width: 57rem) 30vw, 60vw" alt="Living room with a pale sofa and warm lighting" width="1600" height="1066" fetchpriority="high"></figure>
-          <figure class="arch"><img src="assets/images/house-living.webp" srcset="assets/images/house-living-800.webp 800w, assets/images/house-living.webp 1600w" sizes="(min-width: 57rem) 40vw, 80vw" alt="Living room with exposed beams and doors opening onto a garden" width="1600" height="1176" fetchpriority="high"></figure>
-          <figure class="arch"><img src="assets/images/about-bedroom.webp" alt="Furnished bedroom with a double bed, a bedside lamp and an arch-shaped mirror" width="1600" height="1043"></figure>
-          <div class="hero-seal" role="img" aria-label="8 years of industry experience">
-            <span class="seal-core" aria-hidden="true"><strong>8</strong><span>Years of<br>experience</span></span>
+
+        <div class="cover-foot">
+          <div class="cover-rooms cover-dots" data-cover-rooms role="group" aria-label="Banner photos" hidden>
+            <button type="button" aria-pressed="true" aria-controls="cover-slides" data-room aria-label="Show photo 1 of 5"><i class="cover-progress"></i></button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room aria-label="Show photo 2 of 5"><i class="cover-progress"></i></button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room aria-label="Show photo 3 of 5"><i class="cover-progress"></i></button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room aria-label="Show photo 4 of 5"><i class="cover-progress"></i></button>
+            <button type="button" aria-pressed="false" aria-controls="cover-slides" data-room aria-label="Show photo 5 of 5"><i class="cover-progress"></i></button>
+          </div>
+          <div class="cover-arrows" hidden>
+            <button type="button" data-cover-prev aria-label="Previous photo"><i class="arrow" aria-hidden="true"></i></button>
+            <button type="button" data-cover-next aria-label="Next photo"><i class="arrow" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -125,64 +138,63 @@
     <section class="section-pad estates" id="our-properties" aria-labelledby="our-properties-title">
       <div class="shell">
         <div class="split-heading">
-          <h2 class="section-title" id="our-properties-title">Our properties</h2>
-          <p class="body-copy">A selection from our portfolio of serviced apartments and houses. Property features vary, so ask us which homes are available for your dates.</p>
+          <h2 class="section-title" id="our-properties-title">Types of Properties We Operate</h2>
+          <div class="estates-intro">
+            <p class="estates-lead">Different spaces. Different needs. The same standard of comfort.</p>
+            <p class="body-copy">From spacious private houses to modern apartment developments, our diverse portfolio offers flexible accommodation for business travellers, contractors, families and guests looking for short or extended stays. Find a space that suits your needs, with the comfort and convenience of a professionally managed home.</p>
+          </div>
         </div>
         <div class="estate-row" data-estates>
           <article class="estate is-active">
-            <a class="estate-link" href="stays/two-bedroom-flat.html" aria-label="View details for the two-bedroom flat">
-              <img src="assets/images/flat-dining.webp" alt="Dining area with a long wooden table and a desk by the window" width="941" height="623" loading="lazy" decoding="async">
+            <a class="estate-link" href="properties.html#gallery" aria-label="Explore our properties: Entire Houses">
+              <img src="assets/images/type-house.webp" alt="Red-brick houses on a residential street in England" width="1500" height="844" loading="lazy" decoding="async">
               <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
-              <p class="estate-tab" aria-hidden="true"><small>Flat</small>Two-bedroom flat</p>
+              <p class="estate-tab" aria-hidden="true">Entire Houses</p>
               <div class="estate-body">
-                <p class="estate-meta">Flat · 2 bedrooms</p>
-                <h3>Two-bedroom flat</h3>
-                <p class="estate-text">A furnished flat with a separate lounge, a long dining table and a desk by the window.</p>
-                <span class="estate-cta">View property details <i class="arrow" aria-hidden="true"></i></span>
+                <h3>Entire Houses</h3>
+                <p class="estate-text">Spacious, fully furnished homes offering complete privacy, comfortable living areas and plenty of room for families, contractors and larger groups.</p>
+                <span class="estate-cta">Explore our properties <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
           <article class="estate">
-            <a class="estate-link" href="stays/three-bedroom-apartment.html" aria-label="View details for the three-bedroom apartment">
-              <img src="assets/images/apartment-living.webp" alt="Living room with a grey corner sofa and a fireplace" width="833" height="623" loading="lazy" decoding="async">
+            <a class="estate-link" href="properties.html#gallery" aria-label="Explore our properties: Single-Unit Apartments">
+              <img src="assets/images/flat-living.webp" alt="Living room of a flat with a television, a floor lamp and a large plant" width="942" height="623" loading="lazy" decoding="async">
               <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
-              <p class="estate-tab" aria-hidden="true"><small>Apartment</small>Three-bedroom apartment</p>
+              <p class="estate-tab" aria-hidden="true">Single-Unit Apartments</p>
               <div class="estate-body">
-                <p class="estate-meta">Apartment · 3 bedrooms</p>
-                <h3>Three-bedroom apartment</h3>
-                <p class="estate-text">A furnished apartment with a corner sofa to unwind on, an island kitchen for cooking together and three bedrooms.</p>
-                <span class="estate-cta">View property details <i class="arrow" aria-hidden="true"></i></span>
+                <h3>Single-Unit Apartments</h3>
+                <p class="estate-text">Modern, self-contained apartments combining comfortable interiors, everyday essentials and the freedom of independent living.</p>
+                <span class="estate-cta">Explore our properties <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
           <article class="estate">
-            <a class="estate-link" href="stays/three-bedroom-house.html" aria-label="View details for the three-bedroom house">
-              <img src="assets/images/house-kitchen.webp" alt="White kitchen with a large cooker and a tiled floor" width="1280" height="946" loading="lazy" decoding="async">
+            <a class="estate-link" href="properties.html#gallery" aria-label="Explore our properties: Multi-Unit Apartments">
+              <img src="assets/images/type-multi.webp" alt="Red-brick apartment building in London with rows of balconies" width="1000" height="1500" loading="lazy" decoding="async">
               <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
-              <p class="estate-tab" aria-hidden="true"><small>House</small>Three-bedroom house</p>
+              <p class="estate-tab" aria-hidden="true">Multi-Unit Apartments</p>
               <div class="estate-body">
-                <p class="estate-meta">House · 3 bedrooms</p>
-                <h3>Three-bedroom house</h3>
-                <p class="estate-text">Skylights and exposed beams give the living room an open feel. The kitchen has a large cooker for preparing meals during your stay.</p>
-                <span class="estate-cta">View property details <i class="arrow" aria-hidden="true"></i></span>
+                <h3>Multi-Unit Apartments</h3>
+                <p class="estate-text">Multiple apartments within the same building or development, ideal for corporate bookings, project teams and groups looking to stay close together while enjoying their own space.</p>
+                <span class="estate-cta">Explore our properties <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
           <article class="estate">
-            <a class="estate-link" href="stays/four-bedroom-house.html" aria-label="View details for the four-bedroom house">
-              <img src="assets/images/large-house-living.webp" alt="A bright living room with leather sofas around a large coffee table" width="1600" height="1033" loading="lazy" decoding="async">
+            <a class="estate-link" href="properties.html#gallery" aria-label="Explore our properties: Flats in Gated Communities">
+              <img src="assets/images/type-gated.webp" alt="Private cobbled mews in London lined with homes" width="1500" height="1000" loading="lazy" decoding="async">
               <span class="estate-go" aria-hidden="true"><i class="arrow"></i></span>
-              <p class="estate-tab" aria-hidden="true"><small>House</small>Four-bedroom house</p>
+              <p class="estate-tab" aria-hidden="true">Flats in Gated Communities</p>
               <div class="estate-body">
-                <p class="estate-meta">House · 4 bedrooms</p>
-                <h3>Four-bedroom house</h3>
-                <p class="estate-text">A furnished house with a bright lounge and a generous island kitchen for cooking and spending time together.</p>
-                <span class="estate-cta">View property details <i class="arrow" aria-hidden="true"></i></span>
+                <h3>Flats in Gated Communities</h3>
+                <p class="estate-text">Well-appointed flats within gated residential developments, offering added privacy and a welcoming environment for short and extended stays.</p>
+                <span class="estate-cta">Explore our properties <i class="arrow" aria-hidden="true"></i></span>
               </div>
             </a>
           </article>
         </div>
-        <p class="section-action"><a class="button button-light" href="properties.html">Browse our portfolio</a></p>
+        <p class="section-action"><a class="button button-light" href="properties.html">Explore our properties</a></p>
       </div>
     </section>
 
@@ -313,15 +325,54 @@
           <p class="body-copy">Our portfolio is concentrated in Surrey, Hampshire and West London, with accommodation in locations such as Camberley, Aldershot, Uxbridge and Northolt, as well as selected properties in other areas. Browse our portfolio to find a location convenient for your work, travel plans or family visit.</p>
         </div>
         <ul class="place-grid">
-          <li><a class="place-card" href="properties.html#camberley"><span><strong>Camberley</strong><small>Surrey</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
-          <li><a class="place-card" href="properties.html#aldershot"><span><strong>Aldershot</strong><small>Hampshire</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
-          <li><a class="place-card" href="properties.html#uxbridge-hayes"><span><strong>Uxbridge</strong><small>West London</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
-          <li><a class="place-card" href="properties.html#northolt"><span><strong>Northolt</strong><small>West London</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
+          <li><a class="place-card" href="properties.html#surrey"><span><strong>Camberley</strong><small>Surrey</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
+          <li><a class="place-card" href="properties.html#hampshire"><span><strong>Aldershot</strong><small>Hampshire</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
+          <li><a class="place-card" href="properties.html#west-london"><span><strong>Uxbridge</strong><small>West London</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
+          <li><a class="place-card" href="properties.html#west-london"><span><strong>Northolt</strong><small>West London</small></span><span class="place-go" aria-hidden="true"><i class="arrow"></i></span></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="enquiry-band" aria-labelledby="ready-title">
+    <section class="section-pad" id="faqs" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div>
+          <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          <p class="body-copy mt-4">Everything you need to know before making yourself at home with Buffalo Stays.</p>
+        </div>
+        <div class="accordion">
+          <details>
+            <summary>What is Buffalo Stays?</summary>
+            <div class="disclosure-copy body-copy"><p>Buffalo Stays is a professionally operated serviced accommodation provider offering fully furnished houses and apartments for business travellers, contractors, families, relocators and leisure guests. Our properties combine the comfort of home with the convenience of professionally managed accommodation.</p></div>
+          </details>
+          <details>
+            <summary>Where are your properties located?</summary>
+            <div class="disclosure-copy body-copy"><p>We operate a growing portfolio of 25+ properties, primarily across Surrey, Hampshire and West London, with accommodation available in other locations. Contact us to find a suitable property near your destination.</p></div>
+          </details>
+          <details>
+            <summary>What types of accommodation do you offer?</summary>
+            <div class="disclosure-copy body-copy"><p>Our portfolio includes entire houses, individual serviced apartments, multiple apartments within the same development and flats within gated residential communities, catering to both individual travellers and larger groups.</p></div>
+          </details>
+          <details>
+            <summary>Can I book directly with Buffalo Stays?</summary>
+            <div class="disclosure-copy body-copy"><p>Absolutely. You can contact us directly to discuss availability, accommodation requirements and personalised rates. Direct bookings allow us to offer a more tailored booking experience.</p></div>
+          </details>
+          <details>
+            <summary>Do you offer weekly and monthly discounts?</summary>
+            <div class="disclosure-copy body-copy"><p>Yes. We offer competitive weekly and monthly rates for extended stays. Pricing is tailored to your stay duration, location, number of guests and accommodation requirements.</p></div>
+          </details>
+          <details>
+            <summary>Do you accommodate contractors and corporate clients?</summary>
+            <div class="disclosure-copy body-copy"><p>Yes. We specialise in flexible accommodation for contractors, corporate travellers and project teams. We can also arrange multiple properties or apartments for larger teams, subject to availability.</p></div>
+          </details>
+          <details>
+            <summary>Are your properties fully furnished?</summary>
+            <div class="disclosure-copy body-copy"><p>Yes. Our properties are fully furnished and equipped with everyday essentials, including kitchen facilities, Wi-Fi, bedding, towels and comfortable living space.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="enquiry-band enquiry-band--spaced" aria-labelledby="ready-title">
       <div class="shell enquiry-inner has-photo">
         <img class="band-photo" src="assets/images/warm-living.webp" alt="" width="1600" height="1066" loading="lazy" decoding="async">
         <div>
@@ -354,7 +405,7 @@
         <h2 class="footer-label" id="footer-explore">Quick links</h2>
         <ul class="footer-links">
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="properties.html">Our Portfolio</a></li>
+          <li><a href="properties.html">Types of Properties</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="blogs.html">Blogs</a></li>
           <li><a href="contact.html">Contact Us</a></li>

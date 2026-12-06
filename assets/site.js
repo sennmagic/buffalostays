@@ -110,6 +110,14 @@ if (coverRooms) {
 
   rooms.forEach((room, index) => room.addEventListener('click', () => showSlide(index)));
 
+  // Arrow buttons step through the photos in either direction.
+  const arrows = document.querySelector('.cover-arrows');
+  if (arrows) {
+    arrows.querySelector('[data-cover-prev]').addEventListener('click', () => showSlide((current - 1 + slides.length) % slides.length));
+    arrows.querySelector('[data-cover-next]').addEventListener('click', () => showSlide((current + 1) % slides.length));
+    arrows.hidden = false;
+  }
+
   // The progress line under the current room doubles as the slideshow timer.
   coverRooms.addEventListener('animationend', (event) => {
     if (event.target.classList.contains('cover-progress')) showSlide((current + 1) % slides.length);
@@ -316,7 +324,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll([
     '.card-section-heading', '.split-heading > *', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
     '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.gallery-card', '.statement-layout > *', '.stat-row',
-    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *',
+    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *', '.region-grid > li',
     '.about-story > div:first-child', '.value', '.value-photo', '.guest-row', '.enquiry-inner', '.quote-panel',
     '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
   ].join(','));
