@@ -122,6 +122,9 @@
   .site-icon[data-icon="laptop"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='4.5' width='15' height='10.5' rx='1.800'/%3E%3Cpath d='M2.500 19h19'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
   .site-icon[data-icon="tree"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M12 12v9.500M9 21.500h6M12 14.500l2.500-2.500'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
 
+  .site-icon[data-icon="instagram"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M17.250 6.750h.01'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
+  .site-icon[data-icon="facebook"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2.500h-2.750A4.250 4.250 0 0 0 10 6.750V9.500H7v3.750h3V21.500h3.750v-8.250h3L17.500 9.500h-3.750V7a.9.9 0 0 1 .9-.9H17z'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
+
   /* Icons sit in one kind of tile everywhere: a dark disc with a fine ring, the glyph in white. */
   .icon-tile { position: relative; display: grid; flex: none; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink), 0 0 0 5px #fff, 0 0 0 6px var(--line); transition: background-color 320ms ease, box-shadow 320ms ease, rotate 500ms var(--ease-out); }
   .icon-tile .site-icon { --icon-size: 1.45rem; color: #fff; transition: color 320ms ease, scale 500ms var(--ease-out); }
@@ -179,7 +182,7 @@
   .header-inner { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1.5rem; transition: min-height 350ms var(--ease-out); }
 
   .brand { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; min-height: 2.75rem; }
-  .brand img { flex: none; width: auto; height: 2.4rem; transition: height 350ms var(--ease-out); }
+  .brand img { flex: none; width: auto; height: 3.1rem; transition: height 350ms var(--ease-out); }
   .wordmark { font-size: 1.2rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
   .desktop-nav { display: none; }
   .site-header .header-action { display: none; }
@@ -411,6 +414,25 @@
   .welcome-detail { position: absolute; right: 0; bottom: 0; width: 54%; aspect-ratio: 1.22; border: .45rem solid #fff; border-radius: var(--panel-radius); object-fit: cover; box-shadow: var(--card-shadow); }
   .welcome-copy .button { margin-top: 2rem; }
 
+  /* Second section of the home page: one wide statement tile above four smaller ones. */
+  .belong { display: grid; gap: .75rem; }
+  .belong-lead, .belong-tile { padding: clamp(1.4rem, 2.6vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--panel-radius); background: #fff; }
+  .belong-lead { border-color: transparent; background: var(--color-linen); }
+  .belong .site-icon { --icon-size: 1.75rem; display: block; }
+  .belong-lead .section-title { margin-top: 1.4rem; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+  .belong-lead p { max-width: 62rem; margin-top: .9rem; color: var(--color-muted); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.65; }
+  .belong-tile { transition: translate 400ms var(--ease-out), box-shadow 400ms ease; }
+  .belong-tile h3 { margin-top: 1.1rem; font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+  .belong-tile p { margin-top: .6rem; color: var(--color-muted); font-size: clamp(.9375rem, 1.15vw, 1.05rem); line-height: 1.6; }
+  .belong-tile--soft { border-color: transparent; background: var(--color-linen); }
+  .belong-tile--dark { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+  .belong-tile--dark .site-icon { color: #fff; }
+  .belong-tile--dark p { color: var(--soft-white); }
+  .belong-tile .belong-figure { margin-top: 1rem; color: inherit; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .belong-tile--dark h3 { margin-top: .9rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+  @media (min-width: 40rem) { .belong { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; } .belong-lead { grid-column: 1 / -1; } }
+  @media (hover: hover) { .belong-tile:hover { translate: 0 -5px; box-shadow: var(--card-shadow); } }
+
   /* At a glance: the statement and the three figures as one block of tiles, with a photograph as the last tile. */
   .glance { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
   .glance-lead { display: flex; grid-column: 1 / -1; flex-direction: column; gap: 2rem; padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: var(--panel-radius); background: var(--color-linen); }
@@ -617,7 +639,7 @@
   }
 
   .footer-brand { gap: .7rem; }
-  .footer-brand img { width: min(100%, 12.5rem); height: auto; }
+  .site-footer .footer-brand img { width: min(100%, 12.5rem); height: auto; }
   .footer-identity p { max-width: 29ch; margin-top: 1rem; color: var(--soft-white); line-height: 1.63; }
   .footer-label { margin-bottom: .6rem; color: var(--soft-white); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
   .footer-links { display: grid; column-gap: .65rem; }
@@ -633,6 +655,11 @@
   .footer-contact-link .site-icon { --icon-size: 1.25rem; color: #fff; }
   .footer-contact-link > img { width: 2.5rem; height: 2.5rem; padding: .55rem; border-radius: 50%; background: #087b52; }
   .footer-contact-link strong { display: block; color: var(--soft-white); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  /* Every contact row has the same round badge as WhatsApp. */
+  .footer-chip { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; transition: scale 260ms var(--ease-out); }
+  .footer-contact-link .footer-chip .site-icon { --icon-size: 1.2rem; color: var(--color-ink); }
+  .footer-contact-link:hover .footer-chip, .footer-contact-link:hover > img { scale: 1.08; }
+  .footer-contact-link > img { transition: scale 260ms var(--ease-out); }
   .footer-detail { display: block; color: #fff; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
   .footer-contact-link:hover .footer-detail { text-decoration: underline; text-underline-offset: .2em; }
 
@@ -862,7 +889,8 @@
   @media (min-width: 57rem) {
     .header-inner { min-height: 5.5rem; }
     .site-header.is-scrolled .header-inner { min-height: 4.25rem; }
-    .site-header.is-scrolled .brand img { height: 2.1rem; }
+    .brand img { height: 3.75rem; }
+    .site-header.is-scrolled .brand img { height: 3.1rem; }
     .header-inner { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
     .desktop-nav { display: block; justify-self: center; }
     .site-header .header-action { display: inline-flex; }
