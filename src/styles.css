@@ -800,6 +800,17 @@
   .about-story { display: grid; align-items: center; gap: clamp(2.5rem, 5.3vw, 5rem); }
   .about-story-action { margin-top: 2rem; }
 
+  .about-statement { max-width: 62rem; }
+  .about-motto { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: clamp(1.15rem, 1.9vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; text-wrap: balance; }
+  .about-columns { display: grid; gap: 1.25rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .value-bento--titled { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .value h3 { margin-top: auto; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+  .value p + p { margin-top: .7rem; }
+  .enquiry-band--plain { background: var(--color-surface); }
+  .enquiry-sign { color: var(--soft-white); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .photo-band-copy p + p { margin-top: .9rem; }
+  @media (min-width: 57rem) { .about-columns { grid-template-columns: repeat(3,minmax(0,1fr)); } .about-details .welcome-photos { order: -1; justify-self: start; } }
+
   /* Mission and promise: two panels either side of a photo. */
   .value-bento { display: grid; gap: 1rem; }
   .value { display: flex; flex-direction: column; min-height: 17rem; padding: clamp(1.6rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--panel-radius); background: #fff; }
@@ -846,6 +857,7 @@
   .stay-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem, 1.6vw, 1rem); }
   .stay-photo:first-child { grid-column: 1 / -1; }
   .stay-photo .gallery-cover { border-radius: var(--card-radius); }
+  .stay-photo-note { grid-column: 1 / -1; color: var(--color-muted); font-size: .875rem; }
   .stay-photo figcaption { margin-top: .45rem; color: var(--color-muted); font-size: .875rem; }
   .stay-details { padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: var(--panel-radius); background: #fff; box-shadow: var(--card-shadow); }
   .stay-details .section-title { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
@@ -990,6 +1002,7 @@
     .offer { grid-template-columns: minmax(0,1fr) auto; }
     .info-card { grid-template-columns: minmax(0,1fr) auto; }
     .place-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .place-grid--three { grid-template-columns: repeat(3,minmax(0,1fr)); }
     .place-row { grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr) auto; }
     .journal-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
     .benefit-grid--four { grid-template-columns: repeat(4,minmax(0,1fr)); }
