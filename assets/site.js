@@ -416,3 +416,54 @@ if (allowMotion && 'IntersectionObserver' in window) {
     if (/^\d+$/.test(figure.textContent.trim())) figures.observe(figure);
   }
 }
+
+// Contact map: lays out OpenStreetMap tiles to fit our towns, then places a marker on each.
+const areaMap = document.querySelector('[data-area-map]');
+
+if (areaMap) {
+  const tiles = areaMap.querySelector('.area-map-tiles');
+  const pins = Array.from(areaMap.querySelectorAll('.area-pin'));
+  // Web Mercator position of a point, as a fraction of the whole world map.
+  const project = (lat, lon) => {
+    const sine = Math.sin((lat * Math.PI) / 180);
+    return [(lon + 180) / 360, 0.5 - Math.log((1 + sine) / (1 - sine)) / (4 * Math.PI)];
+  };
+  const points = pins.map((pin) => project(Number(pin.dataset.lat), Number(pin.dataset.lon)));
+  const xs = points.map((point) => point[0]);
+  const ys = points.map((point) => point[1]);
+  const centre = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+
+  const draw = () => {
+    const width = areaMap.clientWidth;
+    const height = areaMap.clientHeight;
+    if (!width) return;
+    // World width in screen pixels that keeps every town, and its label, inside the frame.
+    const world = Math.min((width - Math.min(180, width * 0.3)) / (Math.max(...xs) - Math.min(...xs)), (height - 160) / (Math.max(...ys) - Math.min(...ys)));
+    const zoom = Math.max(0, Math.round(Math.log2(world / 256)));
+    const size = world / 2 ** zoom;
+    const left = centre[0] * world - width / 2;
+    const top = centre[1] * world - height / 2;
+    const images = [];
+    for (let x = Math.floor(left / size); x * size < left + width; x += 1) {
+      for (let y = Math.floor(top / size); y * size < top + height; y += 1) {
+        const image = new Image();
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
+        image.style.cssText = `left:${x * size - left}px;top:${y * size - top}px;width:${size + 1}px;height:${size + 1}px`;
+        images.push(image);
+      }
+    }
+    tiles.replaceChildren(...images);
+    pins.forEach((pin, index) => {
+      pin.style.translate = `${points[index][0] * world - left}px ${points[index][1] * world - top}px`;
+    });
+  };
+
+  let resizeTimer;
+  draw();
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 200);
+  });
+}

@@ -163,13 +163,17 @@
         </div>
         <a class="button button-paper" href="https://www.openstreetmap.org/#map=10/51.430/-0.835">View larger map</a>
       </div>
-      <iframe
-        class="contact-map-frame"
-        title="Map of Buffalo Stays’ accommodation areas in Surrey, Hampshire, Oxfordshire and West London"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=-1.35%2C51.20%2C-0.32%2C51.66&amp;layer=mapnik"
-        width="1200"
-        height="460"
-        loading="lazy"></iframe>
+      <div class="area-map" data-area-map role="group" aria-label="Map highlighting our areas">
+        <div class="area-map-tiles" aria-hidden="true"></div>
+        <ul class="area-map-pins">
+          <li class="area-pin area-pin--right" data-lat="51.336" data-lon="-0.742"><span class="area-dot" aria-hidden="true"></span><span class="area-label"><strong>Camberley</strong><small>Surrey</small></span></li>
+          <li class="area-pin area-pin--right" data-lat="51.248" data-lon="-0.763"><span class="area-dot" aria-hidden="true"></span><span class="area-label"><strong>Aldershot</strong><small>Hampshire</small></span></li>
+          <li class="area-pin area-pin--right" data-lat="51.606" data-lon="-1.241"><span class="area-dot" aria-hidden="true"></span><span class="area-label"><strong>Didcot</strong><small>Oxfordshire</small></span></li>
+          <li class="area-pin area-pin--bottom" data-lat="51.513" data-lon="-0.421"><span class="area-dot" aria-hidden="true"></span><span class="area-label"><strong>Hayes</strong><small>West London</small></span></li>
+          <li class="area-pin area-pin--top" data-lat="51.548" data-lon="-0.369"><span class="area-dot" aria-hidden="true"></span><span class="area-label"><strong>Northolt</strong><small>West London</small></span></li>
+        </ul>
+        <p class="area-credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+      </div>
     </section>
   </main>
 
