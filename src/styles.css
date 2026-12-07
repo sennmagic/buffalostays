@@ -539,7 +539,8 @@
   .region-card:hover .region-link .arrow { translate: .28rem 0; }
   .region-card:hover .icon-tile { background: #fff; box-shadow: 0 0 0 1px #fff, 0 0 0 5px var(--color-ink), 0 0 0 6px #ffffff40; }
   .region-card:hover .icon-tile .site-icon { color: var(--color-ink); }
-  @media (min-width: 48rem) { .region-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media (min-width: 48rem) { .region-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .region-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (min-width: 64rem) { .region-grid--four { grid-template-columns: repeat(4,minmax(0,1fr)); } }
   .place-rows { margin-top: clamp(1.5rem, 3vw, 2.25rem); border-bottom: 1px solid var(--line); }
   .place-row { display: grid; gap: .75rem 3rem; align-items: start; padding-block: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line); }
   .place-row:target h3 { text-decoration: underline; text-underline-offset: .2em; }
