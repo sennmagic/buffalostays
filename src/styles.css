@@ -870,6 +870,25 @@
   @media (prefers-reduced-motion: no-preference) { .area-pin::before { animation: area-pulse 2.6s ease-in-out infinite; } }
   @keyframes area-pulse { 50% { scale: 1.18; opacity: .65; } }
 
+  /* Portfolio: properties grouped under their town. */
+  .town-group { margin-top: clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 6rem; }
+  .town-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .town-heading h3 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+  .town-heading p { color: var(--color-muted); font-weight: 600; }
+  .town-grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  .town-grid .gallery-card .gallery-link { display: flex; flex-direction: column; background: #fff; color: var(--color-ink); }
+  .town-grid .gallery-card .gallery-cover img { aspect-ratio: 1.45; }
+  .town-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.15rem 1.25rem .6rem; }
+  .town-card-meta { color: var(--color-muted); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .town-card-body h4 { margin-top: .45rem; font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .town-card-body .text-link { margin-top: auto; }
+  .stay-place { margin-top: .6rem; font-weight: 700; }
+  .stay-notes-title { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-weight: 700; }
+  .stay-notes { margin-top: .6rem; padding-left: 1.1rem; list-style: disc; color: var(--color-muted); font-size: .875rem; line-height: 1.6; }
+  .stay-features li { align-items: start; }
+  @media (min-width: 40rem) { .town-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (min-width: 57rem) { .town-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .stay-detail-layout .stay-details { position: static; } }
+
   .guest-rows { display: grid; column-gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 3.25rem); border-bottom: 1px solid var(--line); }
   .guest-rows--flush { margin-top: 0; }
   .guest-rows--flush .guest-row { align-items: center; padding-block: 1.1rem; }
