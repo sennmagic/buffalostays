@@ -242,25 +242,25 @@ if (quoteForm) {
   ]);
   const purpose = purposes.get(query.get('purpose'));
   const properties = new Map([
+    ['camberley-2-bed-condo', 'Two-bedroom apartment with four beds, Camberley'],
     ['camberley-4-bed-home', 'Four-bedroom home with gardens, Camberley'],
     ['camberley-3-bed-garden-home', 'Three-bedroom home with garden and parking, Camberley'],
     ['camberley-contractor-2-bed', 'Contractor-friendly two-bedroom property, Camberley'],
     ['camberley-2-bed-house', 'Two-bedroom house with garden view, Camberley'],
-    ['camberley-listed-building-apartment', 'Apartment in a Grade II listed building, Camberley'],
     ['camberley-2-bed-apartment', 'Two-bedroom apartment with its own front door, Camberley'],
     ['camberley-town-centre-flat', 'Two-bedroom flat in central Camberley, Camberley'],
     ['aldershot-3-bed-home', 'Three-bedroom home in Aldershot, Aldershot'],
     ['aldershot-terrace-apartment', 'Three-bedroom apartment with terrace, Aldershot'],
     ['aldershot-town-centre-apartment', 'Town-centre apartment with EV charging, Aldershot'],
-    ['didcot-victorian-home-near-station', 'Victorian home near Didcot station, Didcot'],
+    ['didcot-2-bed-flexible-apartment', 'Stylish two-bedroom apartment, Didcot'],
     ['didcot-country-house', 'Five-bedroom country house, Didcot'],
     ['didcot-victorian-driveway-home', 'Victorian home with large driveway, Didcot'],
     ['didcot-new-build-garden-home', 'New-build two-bedroom home with garden, Didcot'],
     ['didcot-3-bed-garden-porch-home', 'Three-bedroom home with garden and porch, Didcot'],
     ['didcot-3-bed-apartment', 'Three-bedroom apartment for groups, Didcot'],
-    ['uxbridge-countryside-barn', 'Countryside barn with two king beds, Uxbridge'],
+    ['uxbridge-3-bed-townhouse', 'Three-bedroom townhouse with balcony, Uxbridge'],
+    ['uxbridge-2-bed-family-apartment', 'Two-bedroom apartment for up to seven, Uxbridge'],
     ['uxbridge-park-facing-flat', 'Park-facing flat with free parking, Uxbridge'],
-    ['uxbridge-detached-3-bed-home', 'Detached three-bedroom home near Heathrow, Uxbridge'],
     ['uxbridge-2-bed-2-bath-apartment', 'Two-bedroom, two-bathroom apartment, Uxbridge'],
     ['hayes-3-bed-home', 'Three-bedroom home near Heathrow, Hayes'],
     ['hayes-2-bed-apartment', 'Two-bedroom apartment near Heathrow, Hayes'],
@@ -339,7 +339,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll([
     '.card-section-heading', '.split-heading > *', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
     '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.gallery-card', '.statement-layout > *', '.stat-row',
-    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *', '.region-grid > li', '.town-heading', '.town-heading', '.story-collage figure', '.story-copy', '.who-photo', '.who-list > li', '.about-motto',
+    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *', '.region-grid > li', '.town-heading', '.town-heading', '.town-heading', '.town-heading', '.story-collage figure', '.story-copy', '.who-photo', '.who-list > li', '.about-motto',
     '.about-story > div:first-child', '.value', '.value-photo', '.guest-row', '.enquiry-inner', '.quote-panel',
     '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
   ].join(','));
