@@ -124,7 +124,6 @@
 
   .site-icon[data-icon="instagram"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M17.250 6.750h.01'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
   .site-icon[data-icon="tiktok"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
-  .site-icon[data-icon="facebook"] { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2.500h-2.750A4.250 4.250 0 0 0 10 6.750V9.500H7v3.750h3V21.500h3.750v-8.250h3L17.500 9.500h-3.750V7a.9.9 0 0 1 .9-.9H17z'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-position: 0 0; }
 
   /* Icons sit in one kind of tile everywhere: a dark disc with a fine ring, the glyph in white. */
   .icon-tile { position: relative; display: grid; flex: none; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink), 0 0 0 5px #fff, 0 0 0 6px var(--line); transition: background-color 320ms ease, box-shadow 320ms ease, rotate 500ms var(--ease-out); }
@@ -566,7 +565,12 @@
   .journal-post > .text-link { align-self: flex-start; }
   .journal-post-cover { overflow: hidden; border-radius: var(--panel-radius); }
   .journal-post-cover img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }
-  .journal-post-status { font-weight: 700; }
+  .journal-body { font-size: 1.0625rem; line-height: 1.75; }
+  .journal-body > * + * { margin-top: 1rem; }
+  .journal-body h2 { margin-top: 2.25rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+  .journal-body ul { padding-left: 1.2rem; list-style: disc; }
+  .journal-body li + li { margin-top: .4rem; }
+  .journal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 
   .info-card .spec-grid { margin-top: 1.25rem; }
   .info-card { display: grid; gap: 1.5rem 3rem; align-items: center; width: min(calc(100% - 2 * var(--gutter)), 53rem); margin-bottom: var(--section-space); padding: clamp(1.35rem, 3.5vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--color-linen); }
@@ -873,6 +877,13 @@
   .area-pin--bottom .area-label { top: 1rem; left: 0; translate: -60% 0; }
   .area-credit { position: absolute; right: 0; bottom: 0; padding: .15rem .5rem; background: #ffffffd9; color: var(--color-muted); font-size: .6875rem; }
   .area-credit a { text-decoration: underline; }
+  .area-map { touch-action: pan-y; cursor: grab; user-select: none; }
+  .area-map.is-zoomed { touch-action: none; }
+  .area-map:active { cursor: grabbing; }
+  .area-label, .area-dot { cursor: pointer; }
+  .area-zoom { position: absolute; z-index: 1; top: .75rem; right: .75rem; display: grid; gap: .375rem; }
+  .area-zoom button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .6rem; background: #fff; box-shadow: 0 6px 16px -8px #0008; color: var(--color-ink); font-size: 1.35rem; font-weight: 700; line-height: 1; cursor: pointer; }
+  .area-zoom button:hover { background: var(--color-ink); color: #fff; }
   @media (max-width: 39.99rem) { .area-pin::before { width: 3rem; height: 3rem; margin: -1.5rem; } .area-label { padding: .3rem .5rem; } .area-label small { display: none; } }
   @media (prefers-reduced-motion: no-preference) { .area-pin::before { animation: area-pulse 2.6s ease-in-out infinite; } }
   @keyframes area-pulse { 50% { scale: 1.18; opacity: .65; } }

@@ -416,7 +416,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
   }
 }
 
-// Contact map: lays out OpenStreetMap tiles to fit our towns, then places a marker on each.
+// Contact map: OpenStreetMap tiles with a marker on each of our towns. Zoom and drag to look closer.
 const areaMap = document.querySelector('[data-area-map]');
 
 if (areaMap) {
@@ -430,34 +430,150 @@ if (areaMap) {
   const points = pins.map((pin) => project(Number(pin.dataset.lat), Number(pin.dataset.lon)));
   const xs = points.map((point) => point[0]);
   const ys = points.map((point) => point[1]);
-  const centre = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+  const home = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+  let centre = [...home];
+  let level = 0; // doublings away from the view that shows every town
 
+  // World width in screen pixels that keeps every town, and its label, inside the frame.
+  const fitted = () => {
+    const width = areaMap.clientWidth;
+    return Math.min((width - Math.min(180, width * 0.3)) / (Math.max(...xs) - Math.min(...xs)), (areaMap.clientHeight - 160) / (Math.max(...ys) - Math.min(...ys)));
+  };
+  const shown = new Map();
   const draw = () => {
     const width = areaMap.clientWidth;
     const height = areaMap.clientHeight;
     if (!width) return;
-    // World width in screen pixels that keeps every town, and its label, inside the frame.
-    const world = Math.min((width - Math.min(180, width * 0.3)) / (Math.max(...xs) - Math.min(...xs)), (height - 160) / (Math.max(...ys) - Math.min(...ys)));
-    const zoom = Math.max(0, Math.round(Math.log2(world / 256)));
+    const world = fitted() * 2 ** level;
+    const zoom = Math.max(0, Math.min(19, Math.round(Math.log2(world / 256))));
     const size = world / 2 ** zoom;
     const left = centre[0] * world - width / 2;
     const top = centre[1] * world - height / 2;
-    const images = [];
+    const wanted = new Set();
     for (let x = Math.floor(left / size); x * size < left + width; x += 1) {
       for (let y = Math.floor(top / size); y * size < top + height; y += 1) {
-        const image = new Image();
-        image.alt = '';
-        image.loading = 'lazy';
-        image.src = `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
+        const key = `${zoom}/${x}/${y}`;
+        let image = shown.get(key);
+        if (!image) {
+          image = new Image();
+          image.alt = '';
+          image.draggable = false;
+          image.src = `https://tile.openstreetmap.org/${key}.png`;
+          shown.set(key, image);
+          tiles.append(image);
+        }
         image.style.cssText = `left:${x * size - left}px;top:${y * size - top}px;width:${size + 1}px;height:${size + 1}px`;
-        images.push(image);
+        wanted.add(key);
       }
     }
-    tiles.replaceChildren(...images);
+    for (const [key, image] of shown) {
+      if (!wanted.has(key)) {
+        image.remove();
+        shown.delete(key);
+      }
+    }
     pins.forEach((pin, index) => {
       pin.style.translate = `${points[index][0] * world - left}px ${points[index][1] * world - top}px`;
     });
   };
+
+  // Zoom, keeping the spot under (x, y) where it is. Without a spot, zooms on the middle.
+  const zoomBy = (step, x = areaMap.clientWidth / 2, y = areaMap.clientHeight / 2) => {
+    const next = Math.max(-1, Math.min(8, level + step));
+    const before = fitted() * 2 ** level;
+    const after = fitted() * 2 ** next;
+    const dx = x - areaMap.clientWidth / 2;
+    const dy = y - areaMap.clientHeight / 2;
+    centre = [centre[0] + dx / before - dx / after, centre[1] + dy / before - dy / after];
+    level = next;
+    areaMap.classList.toggle('is-zoomed', level > 0);
+    draw();
+  };
+  const pan = (dx, dy) => {
+    const world = fitted() * 2 ** level;
+    centre = [centre[0] - dx / world, centre[1] - dy / world];
+    draw();
+  };
+  const within = (event) => {
+    const box = areaMap.getBoundingClientRect();
+    return [event.clientX - box.left, event.clientY - box.top];
+  };
+
+  const controls = document.createElement('div');
+  controls.className = 'area-zoom';
+  const control = (text, label, action) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.addEventListener('click', action);
+    controls.append(button);
+  };
+  control('+', 'Zoom in', () => zoomBy(1));
+  control('−', 'Zoom out', () => zoomBy(-1));
+  control('⟲', 'Show all our areas', () => {
+    centre = [...home];
+    level = 0;
+    areaMap.classList.remove('is-zoomed');
+    draw();
+  });
+  areaMap.append(controls);
+
+  // Choosing a town moves in on it.
+  pins.forEach((pin, index) => {
+    pin.addEventListener('pointerdown', (event) => event.stopPropagation());
+    pin.addEventListener('click', () => {
+      centre = [...points[index]];
+      level = Math.max(level, 3);
+      areaMap.classList.add('is-zoomed');
+      draw();
+    });
+  });
+
+  // One pointer drags the map; two pinch it.
+  const pointers = new Map();
+  let pinch = 0;
+  let engaged = false; // the scroll wheel zooms only after the map has been clicked, so the page still scrolls
+  const spread = () => {
+    const [a, b] = Array.from(pointers.values());
+    return Math.hypot(a[0] - b[0], a[1] - b[1]);
+  };
+  areaMap.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('button, a') || event.button > 0) return;
+    engaged = true;
+    areaMap.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, within(event));
+    if (pointers.size === 2) pinch = spread();
+  });
+  areaMap.addEventListener('pointermove', (event) => {
+    const last = pointers.get(event.pointerId);
+    if (!last) return;
+    const now = within(event);
+    pointers.set(event.pointerId, now);
+    if (pointers.size === 1) {
+      pan(now[0] - last[0], now[1] - last[1]);
+    } else if (pointers.size === 2 && pinch) {
+      const distance = spread();
+      const [a, b] = Array.from(pointers.values());
+      zoomBy(Math.log2(distance / pinch), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      pinch = distance;
+    }
+  });
+  for (const type of ['pointerup', 'pointercancel']) {
+    areaMap.addEventListener(type, (event) => pointers.delete(event.pointerId));
+  }
+  areaMap.addEventListener('pointerleave', () => {
+    if (!pointers.size) engaged = false;
+  });
+  areaMap.addEventListener('wheel', (event) => {
+    if (!engaged && !event.ctrlKey) return;
+    event.preventDefault();
+    zoomBy(Math.max(-1, Math.min(1, -event.deltaY * (event.ctrlKey ? 0.01 : 0.004))), ...within(event));
+  }, { passive: false });
+  areaMap.addEventListener('dblclick', (event) => {
+    if (!event.target.closest('button, a')) zoomBy(1, ...within(event));
+  });
 
   let resizeTimer;
   draw();
