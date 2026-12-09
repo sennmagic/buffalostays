@@ -266,6 +266,7 @@ if (quoteForm) {
     ['hayes-2-bed-apartment', 'Two-bedroom apartment near Heathrow, Hayes'],
     ['hayes-1-bed-apartment', 'One-bedroom apartment by Hayes station, Hayes'],
     ['northolt-6-bed-ensuite-home', 'Six-bedroom all en-suite home, Northolt'],
+    ['northolt-4-bed-house', 'Four-bedroom house with parking, Northolt'],
   ]);
   const property = properties.get(query.get('property'));
   const preferredLocation = query.get('location');
@@ -339,7 +340,7 @@ if (allowMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll([
     '.card-section-heading', '.split-heading > *', '.section-intro', '.section-action', '.welcome-copy', '.welcome-photos',
     '.estate-link', '.benefits-intro', '.benefit-item', '.host-item', '.host-stage', '.gallery-card', '.statement-layout > *', '.stat-row',
-    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *', '.region-grid > li', '.town-heading', '.town-heading', '.town-heading', '.town-heading', '.story-collage figure', '.story-copy', '.who-photo', '.who-list > li', '.about-motto',
+    '.amenity-layout > *', '.photo-band-copy', '.offer > *', '.place-grid > li', '.place-row', '.journal-card', '.info-card', '.jump-list', '.amenity-note', '.stay-tiles > li', '.mosaic-item', '.glance > *', '.belong > *', '.region-grid > li', '.town-heading', '.town-heading', '.town-heading', '.town-heading', '.town-heading', '.story-collage figure', '.story-copy', '.who-photo', '.who-list > li', '.about-motto',
     '.about-story > div:first-child', '.value', '.value-photo', '.guest-row', '.enquiry-inner', '.quote-panel',
     '.faq-layout > div:first-child', '.accordion details', '.stay-photo', '.stay-details', '.footer-main > *',
   ].join(','));
